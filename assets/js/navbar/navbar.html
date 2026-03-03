@@ -1,0 +1,312 @@
+<!-- NAVBAR COMPONENT - Reusable untuk semua halaman -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo-container">
+            <img src="" alt="SIPUMA Logo" class="logo-img" id="navLogo">
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="" id="navBeranda">Beranda</a></li>
+            
+            <!-- Kepatuhan Dropdown -->
+            <li class="dropdown">
+                <a href="" class="dropdown-toggle" id="navKepatuhan">
+                    Kepatuhan
+                    <span class="material-icons dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li class="dropdown-submenu">
+                        <a href="#">
+                            <span class="icon-text">
+                                <span class="material-icons">gavel</span>
+                                <span>Regulasi</span>
+                            </span>
+                            <span class="material-icons arrow-right">chevron_right</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-submenu">
+                                <a href="#">
+                                    <span class="icon-text">
+                                        <span class="material-icons">business</span>
+                                        <span>Regulasi Internal</span>
+                                    </span>
+                                    <span class="material-icons arrow-right">chevron_right</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#"><span class="icon-text"><span class="material-icons">description</span><span>Peraturan Perusahaan</span></span></a></li>
+                                    <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Kerja</span></span></a></li>
+                                    <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>SK/SE</span></span></a></li>
+                                    <li><a href="#"><span class="icon-text"><span class="material-icons">verified</span><span>ISO SMM 9001-2015</span></span></a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">public</span><span>Regulasi Eksternal</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Summary Regulasi</span></span></a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown-submenu">
+                        <a href="#">
+                            <span class="icon-text">
+                                <span class="material-icons">corporate_fare</span>
+                                <span>Tata Kelola</span>
+                            </span>
+                            <span class="material-icons arrow-right">chevron_right</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">visibility</span><span>Visi, Misi & Budaya</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">account_tree</span><span>Struktur Organisasi</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">work_outline</span><span>Tata Kerja / Jobdesc</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Laporan Tata Kelola</span></span></a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">rate_review</span><span>Opini SKKMR</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">school</span><span>Materi Pelatihan & Sosialisasi</span></span></a></li>
+                </ul>
+            </li>
+            
+            <!-- Manajemen Risiko Dropdown -->
+            <li class="dropdown">
+                <a href="" class="dropdown-toggle" id="navManajemenRisiko">
+                    Manajemen Risiko
+                    <span class="material-icons dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">groups</span><span>Komite Manajemen Risiko</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">tune</span><span>Parameter Risiko</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">assessment</span><span>Penilaian Risiko</span></span></a></li>
+                    <li class="dropdown-submenu">
+                        <a href="#">
+                            <span class="icon-text">
+                                <span class="material-icons">warning</span>
+                                <span>Potensi Risiko</span>
+                            </span>
+                            <span class="material-icons arrow-right">chevron_right</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">credit_score</span><span>Risiko Kredit</span></span></a></li>
+                            <li><a href="#"><span class="material-icons">settings</span><span>Risiko Operasional</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">verified_user</span><span>Risiko Kepatuhan</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">water_drop</span><span>Risiko Likuiditas</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">stars</span><span>Risiko Reputasi</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">flag</span><span>Risiko Stratejik</span></span></a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">list_alt</span><span>Register Risiko</span></span></a></li>
+                </ul>
+            </li>
+            
+            <!-- APU PPT Dropdown -->
+            <li class="dropdown">
+                <a href="" class="dropdown-toggle" id="navApuPpt">
+                    Penerapan APU PPT & P3SPM
+                    <span class="material-icons dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">work</span><span>Unit Kerja Khusus</span></span></a></li>
+                    <li class="dropdown-submenu">
+                        <a href="#">
+                            <span class="icon-text">
+                                <span class="material-icons">person_search</span>
+                                <span>Identifikasi & Klasifikasi</span>
+                            </span>
+                            <span class="material-icons arrow-right">chevron_right</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">fact_check</span><span>Cek SRA & NRA</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">list</span><span>Daftar DTTOT</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">folder_special</span><span>Daftar PPPSPM</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">warning_amber</span><span>Daftar Terduga Pinjol</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">shield</span><span>Daftar PEP</span></span></a></li>
+                            <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Upload Data EDD</span></span></a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">inventory</span><span>Laporan Daftar WIC & BO</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">update</span><span>Laporan Pengkinian Data</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">receipt_long</span><span>Laporan Transaksi Keuangan</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Sistem Pelaporan</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">report</span><span>Whistle-Blowing System</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>AML Newsletter</span></span></a></li>
+                </ul>
+            </li>
+            
+            <!-- Produk Dropdown -->
+            <li class="dropdown">
+                <a href="#produk" class="dropdown-toggle">
+                    Produk
+                    <span class="material-icons dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">credit_card</span><span>Kredit</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">account_balance_wallet</span><span>Dana</span></span></a></li>
+                </ul>
+            </li>
+            
+            <!-- Pelaporan Dropdown -->
+            <li class="dropdown">
+                <a href="#pelaporan" class="dropdown-toggle">
+                    Pelaporan
+                    <span class="material-icons dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">event_note</span><span>Jadwal Laporan</span></span></a></li>
+                    <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Laporan</span></span></a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- User Profile -->
+        <div class="user-profile">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Loading...</div>
+                <div class="user-role" id="userRole">User</div>
+            </div>
+            <span class="material-icons">expand_more</span>
+            
+            <!-- User Dropdown -->
+            <div class="user-dropdown">
+                <a href="#profile">
+                    <span class="material-icons">person</span>
+                    <span>Profil Saya</span>
+                </a>
+                <a href="#settings">
+                    <span class="material-icons">settings</span>
+                    <span>Pengaturan</span>
+                </a>
+                <a href="" id="logoutBtn">
+                    <span class="material-icons">logout</span>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <h3>Menu</h3>
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <span class="material-icons">close</span>
+        </button>
+    </div>
+    <div class="mobile-menu-content">
+        <ul>
+            <li><a href="" id="navBerandaMobile"><span class="material-icons">dashboard</span> Dashboard</a></li>
+            
+            <!-- Kepatuhan Mobile -->
+            <li class="mobile-dropdown">
+                <a onclick="toggleMobileDropdown(this)">
+                    <span><span class="material-icons">business_center</span> Kepatuhan</span>
+                    <span class="material-icons">expand_more</span>
+                </a>
+                <ul class="mobile-dropdown-menu">
+                    <!-- Regulasi -->
+                    <li class="mobile-dropdown">
+                        <a onclick="toggleMobileDropdown(this)">
+                            <span><span class="material-icons">gavel</span> Regulasi</span>
+                            <span class="material-icons">expand_more</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu">
+                            <li><a href="#"><span class="material-icons">business</span> Regulasi Internal</a></li>
+                            <li><a href="#"><span class="material-icons">public</span> Regulasi Eksternal</a></li>
+                            <li><a href="#"><span class="material-icons">summarize</span> Summary Regulasi</a></li>
+                        </ul>
+                    </li>
+                    <!-- Tata Kelola -->
+                    <li class="mobile-dropdown">
+                        <a onclick="toggleMobileDropdown(this)">
+                            <span><span class="material-icons">corporate_fare</span> Tata Kelola</span>
+                            <span class="material-icons">expand_more</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu">
+                            <li><a href="#"><span class="material-icons">visibility</span> Visi & Misi</a></li>
+                            <li><a href="#"><span class="material-icons">account_tree</span> Struktur Organisasi</a></li>
+                            <li><a href="#"><span class="material-icons">work_outline</span> Tata Kerja</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><span class="material-icons">rate_review</span> Opini SKKMR</a></li>
+                    <li><a href="#"><span class="material-icons">school</span> Materi Pelatihan</a></li>
+                </ul>
+            </li>
+            
+            <!-- Manajemen Risiko Mobile -->
+            <li class="mobile-dropdown">
+                <a onclick="toggleMobileDropdown(this)">
+                    <span><span class="material-icons">warning</span> Manajemen Risiko</span>
+                    <span class="material-icons">expand_more</span>
+                </a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="#"><span class="material-icons">groups</span> Komite Manajemen Risiko</a></li>
+                    <li><a href="#"><span class="material-icons">tune</span> Parameter Risiko</a></li>
+                    <li><a href="#"><span class="material-icons">assessment</span> Penilaian Risiko</a></li>
+                    <!-- Potensi Risiko -->
+                    <li class="mobile-dropdown">
+                        <a onclick="toggleMobileDropdown(this)">
+                            <span><span class="material-icons">warning</span> Potensi Risiko</span>
+                            <span class="material-icons">expand_more</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu">
+                            <li><a href="#"><span class="material-icons">credit_score</span> Risiko Kredit</a></li>
+                            <li><a href="#"><span class="material-icons">settings</span> Risiko Operasional</a></li>
+                            <li><a href="#"><span class="material-icons">verified_user</span> Risiko Kepatuhan</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><span class="material-icons">list_alt</span> Register Risiko</a></li>
+                </ul>
+            </li>
+            
+            <!-- APU PPT Mobile -->
+            <li class="mobile-dropdown">
+                <a onclick="toggleMobileDropdown(this)">
+                    <span><span class="material-icons">security</span> APU PPT & P3SPM</span>
+                    <span class="material-icons">expand_more</span>
+                </a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="#"><span class="material-icons">work</span> Unit Kerja Khusus</a></li>
+                    <li><a href="#"><span class="material-icons">person_search</span> Identifikasi</a></li>
+                    <li><a href="#"><span class="material-icons">inventory</span> Laporan WIC & BO</a></li>
+                </ul>
+            </li>
+            
+            <!-- Produk Mobile -->
+            <li class="mobile-dropdown">
+                <a onclick="toggleMobileDropdown(this)">
+                    <span><span class="material-icons">shopping_bag</span> Produk</span>
+                    <span class="material-icons">expand_more</span>
+                </a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="#"><span class="material-icons">credit_card</span> Kredit</a></li>
+                    <li><a href="#"><span class="material-icons">account_balance_wallet</span> Dana</a></li>
+                </ul>
+            </li>
+            
+            <!-- Pelaporan Mobile -->
+            <li class="mobile-dropdown">
+                <a onclick="toggleMobileDropdown(this)">
+                    <span><span class="material-icons">event_note</span> Pelaporan</span>
+                    <span class="material-icons">expand_more</span>
+                </a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="#"><span class="material-icons">event_note</span> Jadwal Laporan</a></li>
+                    <li><a href="#"><span class="material-icons">menu_book</span> Pedoman Laporan</a></li>
+                </ul>
+            </li>
+            
+            <!-- User Menu -->
+            <li style="border-top: 2px solid #e5e7eb; margin-top: 1rem; padding-top: 1rem;">
+                <a href="#profile"><span class="material-icons">person</span> Profil Saya</a>
+            </li>
+            <li><a href="#settings"><span class="material-icons">settings</span> Pengaturan</a></li>
+            <li><a href="" id="logoutBtnMobile"><span class="material-icons">logout</span> Keluar</a></li>
+        </ul>
+    </div>
+</div>

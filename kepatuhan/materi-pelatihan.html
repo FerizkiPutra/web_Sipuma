@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pelatihan & Sosialisasi - SIPUMA | PT BPR Bank Daerah Bojonegoro</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .dropdown-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover > .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .dropdown:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+            position: relative;
+        }
+
+        .dropdown-menu > li > a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu > li > a .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background: var(--light);
+            color: var(--primary);
+            padding-left: 2rem;
+        }
+
+        .dropdown-menu .material-icons {
+            font-size: 20px;
+            color: var(--gray);
+        }
+
+        .dropdown-menu > li > a:hover .material-icons {
+            color: var(--primary);
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu > a .arrow-right {
+            margin-left: auto;
+            font-size: 18px;
+        }
+
+        .dropdown-submenu > .dropdown-menu {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            margin-top: 0;
+            margin-left: 0.5rem;
+            z-index: 1002;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            background: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .mobile-menu-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .mobile-menu-content {
+            padding: 1rem 0;
+        }
+
+        .mobile-menu-content ul {
+            list-style: none;
+        }
+
+        .mobile-menu-content > ul > li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-content a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mobile-menu-content a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .mobile-menu-content .material-icons {
+            font-size: 20px;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 70px;
+            background: white;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* TABS */
+        .materi-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.25rem 2rem;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            color: var(--gray);
+        }
+
+        .tab-btn:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-btn .material-icons {
+            font-size: 24px;
+        }
+
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* INFO SECTION */
+        .info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .info-content {
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .info-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* SEARCH & FILTER */
+        .search-filter-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-box .material-icons {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* ============================================================
+           FOLDER STYLING
+           ============================================================ */
+        .folder-group {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .folder-group.open {
+            box-shadow: 0 4px 20px rgba(6, 95, 70, 0.1);
+        }
+
+        .folder-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .folder-header:hover {
+            filter: brightness(1.06);
+        }
+
+        .folder-icon-wrap {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .folder-header:hover .folder-icon-wrap {
+            transform: scale(1.08);
+        }
+
+        .folder-icon-wrap .material-icons {
+            font-size: 20px;
+            color: white;
+        }
+
+        .folder-header-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .folder-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .folder-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.75;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .folder-count {
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .folder-chevron {
+            flex-shrink: 0;
+            font-size: 20px;
+            color: rgba(255,255,255,0.85);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .folder-group.open .folder-chevron {
+            transform: rotate(180deg);
+        }
+
+        .folder-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .folder-group.open .folder-body {
+            max-height: 5000px;
+            padding: 0.5rem 0;
+        }
+
+        /* ============================================================
+           SUBFOLDER STYLING
+           ============================================================ */
+        .subfolder-group {
+            margin-left: 1rem;
+            border-left: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .subfolder-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1rem;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+            background: #f9fafb;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .subfolder-header:hover {
+            background: #f0fdf7;
+        }
+
+        .subfolder-chevron {
+            font-size: 18px !important;
+            color: var(--gray);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .subfolder-group.open .subfolder-chevron {
+            transform: rotate(90deg);
+        }
+
+        .subfolder-icon {
+            font-size: 18px !important;
+            color: var(--primary);
+        }
+
+        .subfolder-title {
+            flex: 1;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .subfolder-count {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .subfolder-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        .subfolder-group.open .subfolder-body {
+            max-height: 5000px;
+        }
+
+        .subfolder-body .list-item {
+            padding-left: 2rem;
+            border-left: 2px solid #f0f0f0;
+        }
+
+        .subfolder-body .list-item:first-child {
+            margin-top: 0.25rem;
+        }
+
+        .subfolder-body .list-item:last-child {
+            margin-bottom: 0.25rem;
+        }
+
+        /* ============================================================
+           LIST ITEM STYLING
+           ============================================================ */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.7rem 1.25rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item:hover {
+            background: #f0fdf7;
+        }
+
+        .list-item-icon {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .list-item-icon .material-icons {
+            font-size: 17px;
+            color: var(--primary);
+        }
+
+        .list-item-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .list-item-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 1px;
+        }
+
+        .list-item-meta {
+            font-size: 0.76rem;
+            color: var(--gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-item-actions {
+            flex-shrink: 0;
+            display: flex;
+            gap: 0.4rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .list-item:hover .list-item-actions {
+            opacity: 1;
+        }
+
+        .list-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: var(--light);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .list-action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .list-action-btn .material-icons {
+            font-size: 16px;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .empty-icon .material-icons {
+            font-size: 40px;
+            color: var(--gray);
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-container { padding: 1rem 1.5rem; }
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .user-info { display: none; }
+            .materi-tabs { flex-direction: column; }
+            .tab-btn { min-width: 100%; }
+            .search-filter-bar { flex-direction: column; }
+            .search-box { min-width: 100%; }
+            .main-content { padding: 1.5rem 1rem; }
+            .info-section { padding: 1.5rem; }
+            .info-section h2 { font-size: 1.4rem; }
+            .list-item-actions { opacity: 1; }
+            .subfolder-group { margin-left: 0.5rem; }
+            .subfolder-header { padding: 0.5rem 0.75rem; }
+            .subfolder-body .list-item { padding-left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+ <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../assets/images/logo/Logo.png" alt="SIPUMA Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../app.html">Beranda</a></li>
+                
+                <!-- Kepatuhan Dropdown -->
+                <li class="dropdown">
+                    <a href="kepatuhan.html" class="dropdown-toggle" style="color: var(--primary);">
+                        Kepatuhan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-submenu">
+                            <a href="regulasi.html">
+                                <span class="icon-text">
+                                    <span class="material-icons">gavel</span>
+                                    <span>Regulasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="regulasi.html">
+                                        <span class="icon-text">
+                                            <span class="material-icons">business</span>
+                                            <span>Regulasi Internal</span>
+                                        </span>
+                                        <span class="material-icons arrow-right">chevron_right</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">description</span><span>Peraturan Perusahaan</span></span></a></li>
+                                        <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Kerja</span></span></a></li>
+                                        <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">article</span><span>SK/SE</span></span></a></li>
+                                        <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">verified</span><span>ISO SMM 9001-2015</span></span></a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">public</span><span>Regulasi Eksternal</span></span></a></li>
+                                <li><a href="regulasi.html"><span class="icon-text"><span class="material-icons">summarize</span><span>Summary Regulasi</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a href="tata-kelola.html">
+                                <span class="icon-text">
+                                    <span class="material-icons">corporate_fare</span>
+                                    <span>Tata Kelola</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">visibility</span><span>Visi, Misi & Budaya</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">account_tree</span><span>Struktur Organisasi</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">work_outline</span><span>Tata Kerja / Jobdesc</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Laporan Tata Kelola</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="opini-skkmr.html"><span class="icon-text"><span class="material-icons">rate_review</span><span>Opini SKKMR</span></span></a></li>
+                        <li><a href="materi-pelatihan.html"><span class="icon-text"><span class="material-icons">school</span><span>Materi Pelatihan & Sosialisasi</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Manajemen Risiko Dropdown -->
+                <li class="dropdown">
+                    <a href="../manajemenrisk/manajemen-risiko.html" class="dropdown-toggle">
+                        Manajemen Risiko
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../manajemenrisk/komite.html"><span class="icon-text"><span class="material-icons">groups</span><span>Komite Manajemen Risiko</span></span></a></li>
+                        <li><a href="../manajemenrisk/parameter-risiko.html"><span class="icon-text"><span class="material-icons">tune</span><span>Parameter Risiko</span></span></a></li>
+                        <li><a href="../manajemenrisk/penilaian-risiko.html"><span class="icon-text"><span class="material-icons">assessment</span><span>Penilaian Risiko</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="../manajemenrisk/potensi-risiko.html">
+                                <span class="icon-text">
+                                    <span class="material-icons">warning</span>
+                                    <span>Potensi Risiko</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">credit_score</span><span>Risiko Kredit</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">settings</span><span>Risiko Operasional</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">verified_user</span><span>Risiko Kepatuhan</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">water_drop</span><span>Risiko Likuiditas</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">stars</span><span>Risiko Reputasi</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">flag</span><span>Risiko Stratejik</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">list_alt</span><span>Register Risiko</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- APU PPT Dropdown -->
+                <li class="dropdown">
+                    <a href="../apuppt/apu-ppt.html" class="dropdown-toggle">
+                        Penerapan APU PPT & P3SPM
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../apuppt/unit-khusus.html"><span class="icon-text"><span class="material-icons">work</span><span>Unit Kerja Khusus</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="../apuppt/identifikasi-nasabah.html">
+                                <span class="icon-text">
+                                    <span class="material-icons">person_search</span>
+                                    <span>Identifikasi & Klasifikasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../apuppt/cek-sra.html"><span class="icon-text"><span class="material-icons">fact_check</span><span>Cek SRA & NRA</span></span></a></li>
+                                <li><a href="../apuppt/daftar-dtot.html"><span class="icon-text"><span class="material-icons">list</span><span>Daftar DTTOT</span></span></a></li>
+                                <li><a href="../apuppt/daftar-pppspm.html"><span class="icon-text"><span class="material-icons">folder_special</span><span>Daftar PPPSPM</span></span></a></li>
+                                <li><a href="../apuppt/daftar-pinjol.html"><span class="icon-text"><span class="material-icons">warning_amber</span><span>Daftar Terduga Pinjol</span></span></a></li>
+                                <li><a href="../apuppt/daftar-pep.html"><span class="icon-text"><span class="material-icons">shield</span><span>Daftar PEP</span></span></a></li>
+                                <li><a href="../apuppt/upload-edd.html"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Upload Data EDD</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="../apuppt/laporan-wic.html"><span class="icon-text"><span class="material-icons">inventory</span><span>Laporan Daftar WIC & BO</span></span></a></li>
+                        <li><a href="../apuppt/laporan-pengkinian.html"><span class="icon-text"><span class="material-icons">update</span><span>Laporan Pengkinian Data</span></span></a></li>
+                        <li><a href="../apuppt/laporan-transaksi.html"><span class="icon-text"><span class="material-icons">receipt_long</span><span>Laporan Transaksi Keuangan</span></span></a></li>
+                        <li><a href="../apuppt/sistem-pelaporan.html"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Sistem Pelaporan</span></span></a></li>
+                        <li><a href="../apuppt/wbs.html"><span class="icon-text"><span class="material-icons">report</span><span>Whistle-Blowing System</span></span></a></li>
+                        <li><a href="../apuppt/aml.html"><span class="icon-text"><span class="material-icons">article</span><span>AML Newsletter</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Produk Dropdown -->
+                <li class="dropdown">
+                    <a href="../produk/produk.html" class="dropdown-toggle">
+                        Produk
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../produk/produk.html"><span class="icon-text"><span class="material-icons">credit_card</span><span>Kredit</span></span></a></li>
+                        <li><a href="../produk/produk.html"><span class="icon-text"><span class="material-icons">account_balance_wallet</span><span>Dana</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Pelaporan Dropdown -->
+                <li class="dropdown">
+                    <a href="../pelaporan/pelaporan.html" class="dropdown-toggle">
+                        Pelaporan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../pelaporan/pelaporan.html"><span class="icon-text"><span class="material-icons">event_note</span><span>Jadwal Laporan</span></span></a></li>
+                        <li><a href="../pelaporan/pelaporan.html"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Laporan</span></span></a></li>
+                    </ul>
+                </li>
+            </ul>
+
+
+        <div class="user-profile">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Loading...</div>
+                <div class="user-role" id="userRole">User</div>
+            </div>
+            <span class="material-icons">expand_more</span>
+            <div class="user-dropdown">
+                <a href="#profile"><span class="material-icons">person</span><span>Profil Saya</span></a>
+                <a href="#settings"><span class="material-icons">settings</span><span>Pengaturan</span></a>
+                <a href="../index.html" id="logoutBtn"><span class="material-icons">logout</span><span>Keluar</span></a>
+            </div>
+        </div>
+
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <h3>Menu</h3>
+        <button class="mobile-menu-close" id="mobileMenuClose"><span class="material-icons">close</span></button>
+    </div>
+    <div class="mobile-menu-content">
+        <ul>
+            <li><a href="../app.html"><span class="material-icons">dashboard</span> Dashboard</a></li>
+            <li><a href="kepatuhan.html"><span class="material-icons">business_center</span> Kepatuhan</a></li>
+            <li><a href="../manajemenrisk/manajemen-risiko.html"><span class="material-icons">warning</span> Manajemen Risiko</a></li>
+            <li><a href="../apuppt/apu-ppt.html"><span class="material-icons">security</span> APU PPT</a></li>
+            <li><a href="../produk/produk.html"><span class="material-icons">shopping_bag</span> Produk</a></li>
+            <li><a href="../pages/pelaporan.html"><span class="material-icons">event_note</span> Pelaporan</a></li>
+            <li style="border-top: 2px solid #e5e7eb; margin-top: 1rem; padding-top: 1rem;">
+                <a href="#profile"><span class="material-icons">person</span> Profil Saya</a>
+            </li>
+            <li><a href="#settings"><span class="material-icons">settings</span> Pengaturan</a></li>
+            <li><a href="../index.html" id="logoutBtnMobile"><span class="material-icons">logout</span> Keluar</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="../assets/images/hero/kep.png" alt="MATERI PELATIHAN & SOSIALISASI" class="hero-banner">
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-number" id="totalMateri">0</div>
+            <div class="stat-label">Total Materi</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalPelatihan">0</div>
+            <div class="stat-label">Materi Pelatihan</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalSosialisasi">0</div>
+            <div class="stat-label">Materi Sosialisasi</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalVideo">0</div>
+            <div class="stat-label">Video Tutorial</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="lastUpdate">-</div>
+            <div class="stat-label">Update Terakhir</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="materi-tabs">
+        <button class="tab-btn active" onclick="switchTab('pelatihan', this)">
+            <span class="material-icons">school</span>
+            Materi Pelatihan
+        </button>
+        <button class="tab-btn" onclick="switchTab('sosialisasi', this)">
+            <span class="material-icons">campaign</span>
+            Materi Sosialisasi
+        </button>
+        <button class="tab-btn" onclick="switchTab('video', this)">
+            <span class="material-icons">play_circle</span>
+            Video Tutorial
+        </button>
+    </div>
+
+    <!-- TAB: PELATIHAN -->
+    <div id="pelatihan" class="tab-content active">
+        <div class="info-section">
+            <h2>Materi Pelatihan</h2>
+            <div class="info-content">
+                <p>Kumpulan materi pelatihan yang diselenggarakan oleh PT BPR Bank Daerah Bojonegoro untuk meningkatkan 
+                   kompetensi dan pengetahuan karyawan dalam berbagai aspek perbankan dan kepatuhan.</p>
+            </div>
+        </div>
+
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" id="searchPelatihan" placeholder="Cari materi pelatihan...">
+            </div>
+            <select class="filter-select" id="filterPelatihan">
+                <option value="all">Semua Kategori</option>
+            </select>
+            <select class="filter-select" id="sortPelatihan">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="name">Nama A-Z</option>
+            </select>
+        </div>
+
+        <div id="pelatihanDocuments">
+            <!-- Dynamic content loaded by universal-document-handler.js -->
+        </div>
+    </div>
+
+    <!-- TAB: SOSIALISASI -->
+    <div id="sosialisasi" class="tab-content">
+        <div class="info-section">
+            <h2>Materi Sosialisasi</h2>
+            <div class="info-content">
+                <p>Materi sosialisasi mengenai kebijakan, prosedur, dan regulasi baru yang perlu dipahami dan 
+                   diimplementasikan oleh seluruh karyawan PT BPR Bank Daerah Bojonegoro.</p>
+            </div>
+        </div>
+
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" id="searchSosialisasi" placeholder="Cari materi sosialisasi...">
+            </div>
+            <select class="filter-select" id="filterSosialisasi">
+                <option value="all">Semua Topik</option>
+            </select>
+            <select class="filter-select" id="sortSosialisasi">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="name">Nama A-Z</option>
+            </select>
+        </div>
+
+        <div id="sosialisasiDocuments">
+            <!-- Dynamic content loaded by universal-document-handler.js -->
+        </div>
+    </div>
+
+    <!-- TAB: VIDEO -->
+    <div id="video" class="tab-content">
+        <div class="info-section">
+            <h2>Video Tutorial</h2>
+            <div class="info-content">
+                <p>Koleksi video tutorial dan pembelajaran yang dapat diakses kapan saja untuk membantu pemahaman 
+                   mengenai sistem, prosedur, dan best practices dalam operasional perbankan.</p>
+            </div>
+        </div>
+
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" id="searchVideo" placeholder="Cari video tutorial...">
+            </div>
+            <select class="filter-select" id="filterVideo">
+                <option value="all">Semua Kategori</option>
+            </select>
+            <select class="filter-select" id="sortVideo">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="name">Nama A-Z</option>
+            </select>
+        </div>
+
+        <div id="videoDocuments">
+            <!-- Dynamic content loaded by universal-document-handler.js -->
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script type="module">
+// TEMPORARY: Auth check dicomment untuk testing
+// Uncomment setelah Firebase config sudah benar
+
+/*
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+
+// Firebase config (ganti dengan config Anda)
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Auth check
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = '../index.html';
+    }
+});
+*/
+</script>
+
+<script>
+/* Tab switching */
+function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.location.hash = tabName;
+}
+
+/* Hash on load */
+window.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash.substring(1);
+    if (['pelatihan','sosialisasi','video'].includes(hash)) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(hash).classList.add('active');
+        const idx = hash === 'pelatihan' ? 0 : hash === 'sosialisasi' ? 1 : 2;
+        document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    }
+});
+
+/* Mobile Menu */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+function openMobileMenu() {
+    mobileMenu.classList.add('active');
+    mobileMenuOverlay.classList.add('active');
+    hamburger.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMenu() {
+    mobileMenu.classList.remove('active');
+    mobileMenuOverlay.classList.remove('active');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+if (hamburger) hamburger.addEventListener('click', openMobileMenu);
+if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+/* Navbar shadow on scroll */
+window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').style.boxShadow =
+        window.pageYOffset <= 0
+            ? '0 2px 10px rgba(0,0,0,0.05)'
+            : '0 2px 20px rgba(0,0,0,0.1)';
+});
+</script>
+
+<!-- IMPORT UNIVERSAL DOCUMENT HANDLER -->
+<script type="module" src="../js/universal-document-handler.js"></script>
+
+</body>
+</html>

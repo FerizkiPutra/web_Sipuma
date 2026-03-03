@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelaporan - SIPUMA | PT BPR Bank Daerah Bojonegoro</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --report-primary: #ea580c;
+            --report-light: #fb923c;
+            --report-dark: #c2410c;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR - Sama seperti halaman lain */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            background: var(--report-primary);
+            color: white;
+        }
+
+        .mobile-menu-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .mobile-menu-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-content {
+            padding: 1rem 0;
+        }
+
+        .mobile-menu-content ul {
+            list-style: none;
+        }
+
+        .mobile-menu-content > ul > li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-content a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mobile-menu-content a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--report-dark) 0%, var(--report-primary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* CALENDAR SECTION */
+        .calendar-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .calendar-title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .today-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .today-btn:hover {
+            background: var(--light);
+        }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-arrow {
+            background: white;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .nav-arrow:hover {
+            background: var(--report-primary);
+            color: white;
+            border-color: var(--report-primary);
+        }
+
+        .month-display {
+            font-weight: 600;
+            min-width: 130px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-icon {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .view-icon:hover {
+            background: var(--light);
+        }
+
+        /* CALENDAR GRID */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .day-header {
+            background: #f9fafb;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .day-header:last-child {
+            border-right: none;
+        }
+
+        .calendar-day {
+            min-height: 100px;
+            padding: 0.5rem;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            background: white;
+            transition: background 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: #f9fafb;
+        }
+
+        .calendar-day:nth-child(7n) {
+            border-right: none;
+        }
+
+        .calendar-day.other-month {
+            background: #fafafa;
+            opacity: 0.6;
+        }
+
+        .day-number {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .calendar-day.today {
+            background: #fffbeb;
+        }
+
+        .calendar-day.today .day-number {
+            background: #4285f4;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .event-item {
+            background: #e3f2fd;
+            border-left: 3px solid #1976d2;
+            padding: 0.15rem 0.35rem;
+            margin-bottom: 0.15rem;
+            font-size: 0.7rem;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .event-item:hover {
+            background: #bbdefb;
+        }
+
+        .event-item.ojk {
+            background: #ffebee;
+            border-left-color: #d32f2f;
+        }
+
+        .event-item.ppatk {
+            background: #f3e5f5;
+            border-left-color: #7b1fa2;
+        }
+
+        .event-item.internal {
+            background: #e8f5e9;
+            border-left-color: #388e3c;
+        }
+
+        /* PEDOMAN SECTION */
+        .pedoman-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .pedoman-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .pedoman-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pedoman-item {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pedoman-item:hover {
+            border-color: var(--report-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pedoman-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .pedoman-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--report-primary), var(--report-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .pedoman-icon .material-icons {
+            font-size: 26px;
+        }
+
+        .pedoman-item h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pedoman-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--report-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .download-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .calendar-section {
+                padding: 1.5rem;
+            }
+
+            .calendar-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .calendar-day {
+                min-height: 80px;
+                padding: 0.3rem;
+            }
+
+            .day-header {
+                padding: 0.5rem;
+                font-size: 0.65rem;
+            }
+
+            .event-item {
+                font-size: 0.65rem;
+                padding: 0.1rem 0.25rem;
+            }
+
+            .pedoman-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../assets/images/logo/Logo.png" alt="SIPUMA Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../app.html">Beranda</a></li>
+                <li><a href="../pages/kepatuhan.html">Kepatuhan</a></li>
+                <li><a href="../pages/manajemen-risiko.html">Manajemen Risiko</a></li>
+                <li><a href="../pages/apu-ppt.html">APU PPT & P3SPM</a></li>
+                <li><a href="../pages/produk.html">Produk</a></li>
+                <li><a href="pelaporan.html" style="color: var(--report-primary); font-weight: 600;">Pelaporan</a></li>
+            </ul>
+
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-role" id="userRole">User</div>
+                </div>
+                <span class="material-icons">expand_more</span>
+                
+                <div class="user-dropdown">
+                    <a href="#profile">
+                        <span class="material-icons">person</span>
+                        <span>Profil Saya</span>
+                    </a>
+                    <a href="#settings">
+                        <span class="material-icons">settings</span>
+                        <span>Pengaturan</span>
+                    </a>
+                    <a href="../index.html" id="logoutBtn">
+                        <span class="material-icons">logout</span>
+                        <span>Keluar</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h3>Menu</h3>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="../app.html"><span class="material-icons">dashboard</span> Dashboard</a></li>
+                <li><a href="../pages/kepatuhan.html"><span class="material-icons">business_center</span> Kepatuhan</a></li>
+                <li><a href="../pages/manajemen-risiko.html"><span class="material-icons">warning</span> Manajemen Risiko</a></li>
+                <li><a href="../pages/apu-ppt.html"><span class="material-icons">security</span> APU PPT</a></li>
+                <li><a href="../pages/produk.html"><span class="material-icons">shopping_bag</span> Produk</a></li>
+                <li><a href="../pages/pelaporan.html"><span class="material-icons">event_note</span> Pelaporan</a></li>
+                <li style="border-top: 2px solid #e5e7eb; margin-top: 1rem; padding-top: 1rem;">
+                    <a href="#profile"><span class="material-icons">person</span> Profil Saya</a>
+                </li>
+                <li><a href="#settings"><span class="material-icons">settings</span> Pengaturan</a></li>
+                <li><a href="../index.html" id="logoutBtnMobile"><span class="material-icons">logout</span> Keluar</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Pelaporan</h1>
+        <p>Kalender Pelaporan Bank</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- CALENDAR SECTION -->
+        <div class="calendar-section">
+            <div class="calendar-title">
+                KALENDER PELAPORAN PD BPR BANK DAERAH BOJONEGORO
+            </div>
+
+            <div class="calendar-controls">
+                <button class="today-btn" onclick="goToToday()">Hari Ini</button>
+                
+                <div class="month-nav">
+                    <button class="nav-arrow" onclick="previousMonth()">‹</button>
+                    <span class="month-display" id="monthDisplay">Januari 2026</span>
+                    <button class="nav-arrow" onclick="nextMonth()">›</button>
+                </div>
+
+                <div class="view-options">
+                    <button class="view-icon" title="Bulan"><span class="material-icons" style="font-size: 18px;">view_module</span></button>
+                    <button class="view-icon" title="Cetak"><span class="material-icons" style="font-size: 18px;">print</span></button>
+                    <button class="view-icon" title="Download"><span class="material-icons" style="font-size: 18px;">file_download</span></button>
+                    <button class="view-icon" title="Bulan"><span class="material-icons" style="font-size: 18px;">more_vert</span></button>
+                </div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Day Headers -->
+                <div class="day-header">MIN<br>28</div>
+                <div class="day-header">SEN<br>29</div>
+                <div class="day-header">SEL<br>30</div>
+                <div class="day-header">RAB<br>31</div>
+                <div class="day-header">KAM<br>1 Jan</div>
+                <div class="day-header">JUM<br>2</div>
+                <div class="day-header">SAB<br>3</div>
+
+                <!-- Calendar Days will be generated by JavaScript -->
+            </div>
+
+            <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--gray); text-align: center;">
+                Jadwal acara ditampilkan dalam zona waktu (GMT+07:00) Waktu Indonesia Barat - Jakarta
+            </div>
+        </div>
+
+        PEDOMAN PELAPORAN
+        <div class="pedoman-section">
+            <h2>Pedoman Pelaporan</h2>
+            
+            <div class="pedoman-list">
+                <!-- Pedoman OJK -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">account_balance</span>
+                        </div>
+                        <div>
+                            <h3>Pedoman Laporan OJK</h3>
+                        </div>
+                    </div>
+                    <p>Panduan lengkap pelaporan ke Otoritas Jasa Keuangan termasuk LBU, laporan keuangan, dan GCG.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download Pedoman
+                    </a>
+                </div> -->
+
+                <!-- Pedoman PPATK -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">security</span>
+                        </div>
+                        <div>
+                            <h3>Pedoman Laporan PPATK</h3>
+                        </div>
+                    </div>
+                    <p>Panduan pelaporan APU PPT termasuk STR, transaksi tunai, dan transfer dana.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download Pedoman
+                    </a>
+                </div> -->
+
+                <!-- Pedoman Internal -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">business</span>
+                        </div>
+                        <div>
+                            <h3>Pedoman Laporan Internal</h3>
+                        </div>
+                    </div>
+                    <p>Panduan pelaporan manajemen internal termasuk LHBU, manajemen risiko, dan compliance.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download Pedoman
+                    </a>
+                </div> -->
+
+                <!-- Template Laporan -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">description</span>
+                        </div>
+                        <div>
+                            <h3>Template & Format Laporan</h3>
+                        </div>
+                    </div>
+                    <p>Kumpulan template standar untuk berbagai jenis laporan dalam format Excel, Word, dan PDF.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download Template
+                    </a>
+                </div>
+
+                SOP Pelaporan -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">rule</span>
+                        </div>
+                        <div>
+                            <h3>SOP Pelaporan</h3>
+                        </div>
+                    </div>
+                    <p>Prosedur operasional standar untuk proses pelaporan, validasi, dan approval.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download SOP
+                    </a>
+                </div> -->
+
+                <!-- Panduan Pengisian -->
+                <!-- <div class="pedoman-item">
+                    <div class="pedoman-header">
+                        <div class="pedoman-icon">
+                            <span class="material-icons">help_outline</span>
+                        </div>
+                        <div>
+                            <h3>Panduan Pengisian</h3>
+                        </div>
+                    </div>
+                    <p>Tutorial dan panduan detail pengisian setiap jenis laporan untuk memastikan akurasi data.</p>
+                    <a href="#" class="download-link">
+                        <span class="material-icons" style="font-size: 18px;">download</span>
+                        Download Panduan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Load Pelaporan Handler Script -->
+    <script type="module" src="../assets/js/pelaporan-handler.js"></script>
+
+    <!-- Calendar & Mobile Menu Script -->
+    <script>
+        let currentDate = new Date(2026, 0, 1); // January 2026
+        const today = new Date(2026, 0, 30); // Today is Jan 30, 2026
+
+        // Laporan data
+        const reports = {
+            '2026-01-20': [{text: '11:00 | BPR BO...', class: 'internal'}],
+        };
+
+        function generateCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update month display
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                           'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            document.getElementById('monthDisplay').textContent = `${months[month]} ${year}`;
+            
+            // Get first day of month and days in month
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const grid = document.getElementById('calendarGrid');
+            
+            // Clear previous calendar (keep headers)
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+            
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                const cell = createDayCell(day, true, false);
+                grid.appendChild(cell);
+            }
+            
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = (day === today.getDate() && month === today.getMonth() && year === today.getFullYear());
+                const cell = createDayCell(day, false, isToday);
+                
+                // Add events
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                if (reports[dateKey]) {
+                    reports[dateKey].forEach(report => {
+                        const event = document.createElement('div');
+                        event.className = `event-item ${report.class}`;
+                        event.textContent = report.text;
+                        cell.appendChild(event);
+                    });
+                }
+                
+                grid.appendChild(cell);
+            }
+            
+            // Next month days
+            const totalCells = grid.children.length - 7;
+            const remainingCells = (totalCells % 7 === 0) ? 0 : 7 - (totalCells % 7);
+            for (let day = 1; day <= remainingCells; day++) {
+                const cell = createDayCell(day, true, false);
+                grid.appendChild(cell);
+            }
+        }
+
+        function createDayCell(day, isOtherMonth, isToday) {
+            const cell = document.createElement('div');
+            cell.className = 'calendar-day';
+            if (isOtherMonth) cell.classList.add('other-month');
+            if (isToday) cell.classList.add('today');
+            
+            const dayNum = document.createElement('div');
+            dayNum.className = 'day-number';
+            dayNum.textContent = day;
+            cell.appendChild(dayNum);
+            
+            return cell;
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar();
+        }
+
+        function goToToday() {
+            currentDate = new Date(2026, 0, 1);
+            generateCalendar();
+        }
+
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            hamburger.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (hamburger) hamburger.addEventListener('click', openMobileMenu);
+        if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            if (currentScroll <= 0) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Initialize calendar on load
+        generateCalendar();
+    </script>
+</body>
+</html>

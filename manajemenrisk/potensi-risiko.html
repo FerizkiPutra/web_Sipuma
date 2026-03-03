@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potensi Risiko - SIPUMA | PT BPR Bank Daerah Bojonegoro</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Satisfy&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR - Same as other pages */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .dropdown-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover > .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .dropdown:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+            position: relative;
+        }
+
+        .dropdown-menu > li > a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu > li > a .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background: var(--light);
+            color: var(--primary);
+            padding-left: 2rem;
+        }
+
+        .dropdown-menu .material-icons {
+            font-size: 20px;
+            color: var(--gray);
+        }
+
+        .dropdown-menu > li > a:hover .material-icons {
+            color: var(--primary);
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu > a .arrow-right {
+            margin-left: auto;
+            font-size: 18px;
+        }
+
+        .dropdown-submenu > .dropdown-menu {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            margin-top: 0;
+            margin-left: 0.5rem;
+            z-index: 1002;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .dropdown-submenu .dropdown-submenu > .dropdown-menu {
+            z-index: 1003;
+        }
+
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* HAMBURGER MENU */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 70px;
+            background: white;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* TITLE SECTION */
+        .title-section {
+            text-align: center;
+            padding: 0 2rem 2rem;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .title-section h1 {
+            font-family: 'Satisfy', cursive;
+            font-size: 3rem;
+            color: var(--dark);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-section p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* TABS - Same as regulasi page */
+        .risk-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--gray);
+        }
+
+        .tab-btn:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--danger), #f97316);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .tab-btn .material-icons {
+            font-size: 20px;
+        }
+
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CONTENT SECTION - Similar to komite page */
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .risk-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--light);
+        }
+
+        .risk-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .risk-icon.kredit { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .risk-icon.operasional { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .risk-icon.kepatuhan { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .risk-icon.likuiditas { background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; }
+        .risk-icon.reputasi { background: linear-gradient(135deg, #a855f7, #7c3aed); color: white; }
+        .risk-icon.stratejik { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+        .risk-header-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .risk-header-text p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .content-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 2rem;
+        }
+
+        .content-text p {
+            margin-bottom: 1rem;
+        }
+
+        .content-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content-text ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-text ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .content-text ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-text ol li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* HIGHLIGHT BOX */
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box h4 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-box h4 .material-icons {
+            color: var(--accent);
+        }
+
+        .highlight-box p {
+            color: var(--dark);
+            margin: 0;
+        }
+
+        /* DANGER BOX */
+        .danger-box {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .danger-box h4 {
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .danger-box h4 .material-icons {
+            color: var(--danger);
+        }
+
+        .danger-box ul {
+            margin: 0;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box h4 .material-icons {
+            color: #3b82f6;
+        }
+
+        .info-box ul {
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-container { padding: 1rem 1.5rem; }
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .user-info { display: none; }
+            
+            .main-content { padding: 1.5rem 1rem; }
+            
+            .title-section h1 { font-size: 2rem; }
+            
+            .risk-tabs { flex-direction: column; }
+            .tab-btn { min-width: 100%; }
+            
+            .content-section { padding: 1.5rem; }
+            
+            .risk-header { flex-direction: column; text-align: center; }
+            .risk-header-text h2 { font-size: 1.5rem; }
+            
+            .content-text { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../assets/images/logo/Logo.png" alt="SIPUMA Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../app.html">Beranda</a></li>
+                
+                <!-- Kepatuhan Dropdown -->
+                <li class="dropdown">
+                    <a href="../kepatuhan/kepatuhan.html" class="dropdown-toggle">
+                        Kepatuhan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">gavel</span>
+                                    <span>Regulasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="#">
+                                        <span class="icon-text">
+                                            <span class="material-icons">business</span>
+                                            <span>Regulasi Internal</span>
+                                        </span>
+                                        <span class="material-icons arrow-right">chevron_right</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">description</span><span>Peraturan Perusahaan</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Kerja</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>SK/SE</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">verified</span><span>ISO SMM 9001-2015</span></span></a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">public</span><span>Regulasi Eksternal</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Summary Regulasi</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">corporate_fare</span>
+                                    <span>Tata Kelola</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">visibility</span><span>Visi, Misi & Budaya</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">account_tree</span><span>Struktur Organisasi</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">work_outline</span><span>Tata Kerja / Jobdesc</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Laporan Tata Kelola</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">rate_review</span><span>Opini SKKMR</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">school</span><span>Materi Pelatihan & Sosialisasi</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Manajemen Risiko Dropdown - ACTIVE -->
+                <li class="dropdown">
+                    <a href="manajemen-risiko.html" class="dropdown-toggle" style="color: var(--danger);">
+                        Manajemen Risiko
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="komite-manajemen-risiko.html"><span class="icon-text"><span class="material-icons">groups</span><span>Komite Manajemen Risiko</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">tune</span><span>Parameter Risiko</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">assessment</span><span>Penilaian Risiko</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="potensi-risiko.html">
+                                <span class="icon-text">
+                                    <span class="material-icons">warning</span>
+                                    <span>Potensi Risiko</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="potensi-risiko.html#kredit"><span class="icon-text"><span class="material-icons">credit_score</span><span>Risiko Kredit</span></span></a></li>
+                                <li><a href="potensi-risiko.html#operasional"><span class="icon-text"><span class="material-icons">settings</span><span>Risiko Operasional</span></span></a></li>
+                                <li><a href="potensi-risiko.html#kepatuhan"><span class="icon-text"><span class="material-icons">verified_user</span><span>Risiko Kepatuhan</span></span></a></li>
+                                <li><a href="potensi-risiko.html#likuiditas"><span class="icon-text"><span class="material-icons">water_drop</span><span>Risiko Likuiditas</span></span></a></li>
+                                <li><a href="potensi-risiko.html#reputasi"><span class="icon-text"><span class="material-icons">stars</span><span>Risiko Reputasi</span></span></a></li>
+                                <li><a href="potensi-risiko.html#stratejik"><span class="icon-text"><span class="material-icons">flag</span><span>Risiko Stratejik</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">list_alt</span><span>Register Risiko</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- APU PPT Dropdown -->
+                <li class="dropdown">
+                    <a href="../apuppt/apu-ppt.html" class="dropdown-toggle">
+                        Penerapan APU PPT & P3SPM
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">work</span><span>Unit Kerja Khusus</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">person_search</span>
+                                    <span>Identifikasi & Klasifikasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">fact_check</span><span>Cek SRA & NRA</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">list</span><span>Daftar DTTOT</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">folder_special</span><span>Daftar PPPSPM</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">warning_amber</span><span>Daftar Terduga Pinjol</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">shield</span><span>Daftar PEP</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Upload Data EDD</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">inventory</span><span>Laporan Daftar WIC & BO</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">update</span><span>Laporan Pengkinian Data</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">receipt_long</span><span>Laporan Transaksi Keuangan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Sistem Pelaporan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">report</span><span>Whistle-Blowing System</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>AML Newsletter</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Produk Dropdown -->
+                <li class="dropdown">
+                    <a href="../produk/produk.html" class="dropdown-toggle">
+                        Produk
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">credit_card</span><span>Kredit</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">account_balance_wallet</span><span>Dana</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Pelaporan Dropdown -->
+                <li class="dropdown">
+                    <a href="#pelaporan" class="dropdown-toggle">
+                        Pelaporan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">event_note</span><span>Jadwal Laporan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Laporan</span></span></a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-role" id="userRole">User</div>
+                </div>
+                <span class="material-icons">expand_more</span>
+                
+                <!-- User Dropdown -->
+                <div class="user-dropdown">
+                    <a href="#profile">
+                        <span class="material-icons">person</span>
+                        <span>Profil Saya</span>
+                    </a>
+                    <a href="#settings">
+                        <span class="material-icons">settings</span>
+                        <span>Pengaturan</span>
+                    </a>
+                    <a href="../index.html" id="logoutBtn">
+                        <span class="material-icons">logout</span>
+                        <span>Keluar</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="../assets/images/hero/mana.png" alt="POTENSI RISIKO" class="hero-banner">
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- TITLE SECTION -->
+        <div class="title-section">
+            <h1>Potensi Risiko</h1>
+            <p>Identifikasi dan Pengelolaan Berbagai Jenis Risiko pada PT BPR Bank Daerah Bojonegoro</p>
+        </div>
+
+        <!-- TABS -->
+        <div class="risk-tabs">
+            <button class="tab-btn active" onclick="switchTab('kredit', this)">
+                <span class="material-icons">credit_score</span>
+                Risiko Kredit
+            </button>
+            <button class="tab-btn" onclick="switchTab('operasional', this)">
+                <span class="material-icons">settings</span>
+                Risiko Operasional
+            </button>
+            <button class="tab-btn" onclick="switchTab('kepatuhan', this)">
+                <span class="material-icons">verified_user</span>
+                Risiko Kepatuhan
+            </button>
+            <button class="tab-btn" onclick="switchTab('likuiditas', this)">
+                <span class="material-icons">water_drop</span>
+                Risiko Likuiditas
+            </button>
+            <button class="tab-btn" onclick="switchTab('reputasi', this)">
+                <span class="material-icons">stars</span>
+                Risiko Reputasi
+            </button>
+            <button class="tab-btn" onclick="switchTab('stratejik', this)">
+                <span class="material-icons">flag</span>
+                Risiko Stratejik
+            </button>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO KREDIT -->
+        <div id="kredit" class="tab-content active">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon kredit">
+                            <span class="material-icons">credit_score</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Kredit</h2>
+                            <p>Risiko akibat kegagalan debitur dan/atau pihak lain dalam memenuhi kewajiban kepada BPR</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Kredit adalah risiko yang timbul akibat kegagalan debitur dan/atau pihak lain dalam memenuhi kewajiban kepada BPR. Risiko ini merupakan risiko yang paling signifikan dalam operasional perbankan dan memerlukan pengelolaan yang ketat.</p>
+
+                        <h3>Sumber Risiko Kredit</h3>
+                        <ul>
+                            <li><strong>Kegagalan Pembayaran:</strong> Debitur tidak mampu membayar pokok dan/atau bunga kredit sesuai jadwal yang disepakati</li>
+                            <li><strong>Penurunan Kualitas Kredit:</strong> Perubahan kondisi ekonomi atau bisnis debitur yang menyebabkan penurunan kemampuan bayar</li>
+                            <li><strong>Konsentrasi Kredit:</strong> Konsentrasi kredit pada sektor, wilayah, atau debitur tertentu yang meningkatkan exposure risiko</li>
+                            <li><strong>Lemahnya Analisis Kredit:</strong> Proses analisis dan persetujuan kredit yang tidak memadai</li>
+                            <li><strong>Jaminan Tidak Memadai:</strong> Nilai jaminan yang tidak cukup atau sulit untuk dieksekusi</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Kredit</h4>
+                            <ul>
+                                <li>Kerugian finansial akibat kredit macet (NPL)</li>
+                                <li>Penurunan profitabilitas dan permodalan bank</li>
+                                <li>Kebutuhan pembentukan cadangan yang lebih besar</li>
+                                <li>Penurunan likuiditas bank</li>
+                                <li>Penurunan kualitas aset produktif</li>
+                                <li>Gangguan pada kesehatan bank secara keseluruhan</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Kredit</h3>
+                        <ol>
+                            <li><strong>Kebijakan Perkreditan yang Ketat:</strong>
+                                <ul>
+                                    <li>Penetapan standar kredit yang jelas dan terukur</li>
+                                    <li>Proses analisis kredit yang komprehensif (5C: Character, Capacity, Capital, Collateral, Condition)</li>
+                                    <li>Penetapan limit kredit per debitur, sektor, dan wilayah</li>
+                                </ul>
+                            </li>
+                            <li><strong>Diversifikasi Portfolio:</strong>
+                                <ul>
+                                    <li>Penyebaran kredit ke berbagai sektor ekonomi</li>
+                                    <li>Pembatasan konsentrasi kredit per debitur atau grup</li>
+                                    <li>Ekspansi ke berbagai segmen pasar</li>
+                                </ul>
+                            </li>
+                            <li><strong>Monitoring dan Early Warning System:</strong>
+                                <ul>
+                                    <li>Pemantauan kualitas kredit secara berkala</li>
+                                    <li>Sistem deteksi dini untuk kredit bermasalah</li>
+                                    <li>Laporan aging kredit dan kolektibilitas</li>
+                                </ul>
+                            </li>
+                            <li><strong>Pengelolaan Kredit Bermasalah:</strong>
+                                <ul>
+                                    <li>Prosedur restrukturisasi kredit yang efektif</li>
+                                    <li>Tim khusus penanganan kredit bermasalah</li>
+                                    <li>Strategi eksekusi jaminan yang optimal</li>
+                                </ul>
+                            </li>
+                            <li><strong>Pembentukan Cadangan yang Memadai:</strong>
+                                <ul>
+                                    <li>CKPN (Cadangan Kerugian Penurunan Nilai) sesuai regulasi</li>
+                                    <li>Buffer tambahan untuk antisipasi kondisi tertentu</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Kredit</h4>
+                            <ul>
+                                <li><strong>NPL Ratio:</strong> Rasio kredit bermasalah terhadap total kredit (target: < 5%)</li>
+                                <li><strong>NPL Coverage:</strong> Rasio CKPN terhadap NPL (target: > 100%)</li>
+                                <li><strong>Kredit Macet:</strong> Persentase kredit dengan kolektibilitas macet</li>
+                                <li><strong>Konsentrasi Kredit:</strong> Persentase kredit pada sektor/debitur terbesar</li>
+                                <li><strong>Aging Kredit:</strong> Distribusi umur tunggakan kredit</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro menerapkan prinsip kehati-hatian dalam penyaluran kredit dengan fokus pada analisis mendalam terhadap karakter dan kemampuan bayar debitur. Kami juga mengimplementasikan sistem monitoring kredit berbasis teknologi untuk deteksi dini potensi kredit bermasalah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO OPERASIONAL -->
+        <div id="operasional" class="tab-content">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon operasional">
+                            <span class="material-icons">settings</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Operasional</h2>
+                            <p>Risiko kerugian akibat ketidakcukupan dan/atau tidak berfungsinya proses internal, kesalahan manusia, kegagalan sistem, atau kejadian eksternal</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Operasional adalah risiko kerugian yang diakibatkan oleh ketidakcukupan dan/atau tidak berfungsinya proses internal, kesalahan manusia, kegagalan sistem, atau dari kejadian eksternal yang mempengaruhi operasional bank.</p>
+
+                        <h3>Kategori Risiko Operasional</h3>
+                        <ul>
+                            <li><strong>Internal Fraud:</strong> Tindakan penipuan, penggelapan aset, atau pelanggaran peraturan yang melibatkan pihak internal bank</li>
+                            <li><strong>External Fraud:</strong> Kerugian akibat tindakan pihak ketiga seperti perampokan, pemalsuan, atau kejahatan cyber</li>
+                            <li><strong>Employment Practices:</strong> Tuntutan dari karyawan, diskriminasi, masalah K3, atau pelanggaran ketenagakerjaan</li>
+                            <li><strong>Clients, Products & Business Practices:</strong> Kesalahan dalam layanan nasabah, produk yang tidak sesuai, atau pelanggaran etika bisnis</li>
+                            <li><strong>Damage to Physical Assets:</strong> Kerusakan aset fisik akibat bencana alam, kebakaran, atau vandalisme</li>
+                            <li><strong>Business Disruption & System Failures:</strong> Gangguan operasional akibat kegagalan sistem IT atau infrastruktur</li>
+                            <li><strong>Execution, Delivery & Process Management:</strong> Kesalahan dalam proses transaksi, dokumentasi, atau manajemen vendor</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Operasional</h4>
+                            <ul>
+                                <li>Kerugian finansial langsung maupun tidak langsung</li>
+                                <li>Gangguan pada operasional dan layanan bank</li>
+                                <li>Kerusakan reputasi dan hilangnya kepercayaan nasabah</li>
+                                <li>Sanksi regulasi dan tuntutan hukum</li>
+                                <li>Penurunan produktivitas dan efisiensi</li>
+                                <li>Kehilangan peluang bisnis</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Operasional</h3>
+                        <ol>
+                            <li><strong>Penguatan Kontrol Internal:</strong>
+                                <ul>
+                                    <li>Segregation of duties (pemisahan fungsi)</li>
+                                    <li>Dual control untuk transaksi kritis</li>
+                                    <li>Review dan approval berjenjang</li>
+                                    <li>Audit internal yang efektif</li>
+                                </ul>
+                            </li>
+                            <li><strong>Manajemen Sumber Daya Manusia:</strong>
+                                <ul>
+                                    <li>Proses rekrutmen yang ketat dengan background check</li>
+                                    <li>Pelatihan berkala untuk kompetensi dan awareness</li>
+                                    <li>Kode etik dan budaya kerja yang kuat</li>
+                                    <li>Rotasi jabatan berkala</li>
+                                </ul>
+                            </li>
+                            <li><strong>Keamanan Sistem Informasi:</strong>
+                                <ul>
+                                    <li>Cybersecurity framework yang komprehensif</li>
+                                    <li>Backup data dan disaster recovery plan</li>
+                                    <li>Access control dan user authentication</li>
+                                    <li>Monitoring sistem 24/7</li>
+                                </ul>
+                            </li>
+                            <li><strong>Business Continuity Plan (BCP):</strong>
+                                <ul>
+                                    <li>Identifikasi critical business functions</li>
+                                    <li>Rencana kontingensi untuk berbagai skenario</li>
+                                    <li>Testing dan simulasi berkala</li>
+                                    <li>Alternative site dan sistem backup</li>
+                                </ul>
+                            </li>
+                            <li><strong>Dokumentasi dan Prosedur:</strong>
+                                <ul>
+                                    <li>SOP yang jelas dan terdokumentasi</li>
+                                    <li>Checklist untuk proses kritis</li>
+                                    <li>Sistem dokumentasi yang terorganisir</li>
+                                </ul>
+                            </li>
+                            <li><strong>Asuransi:</strong>
+                                <ul>
+                                    <li>Polis asuransi untuk aset fisik</li>
+                                    <li>Bankers Blanket Bond</li>
+                                    <li>Cyber insurance</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Operasional</h4>
+                            <ul>
+                                <li><strong>Jumlah Fraud Cases:</strong> Frekuensi dan nilai kerugian fraud internal/eksternal</li>
+                                <li><strong>System Downtime:</strong> Durasi gangguan sistem IT per periode</li>
+                                <li><strong>Error Rate:</strong> Persentase kesalahan dalam proses transaksi</li>
+                                <li><strong>Compliance Violations:</strong> Jumlah pelanggaran kebijakan internal</li>
+                                <li><strong>Customer Complaints:</strong> Jumlah keluhan nasabah terkait operasional</li>
+                                <li><strong>Audit Findings:</strong> Jumlah temuan audit (terutama high risk)</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro membangun budaya risk awareness di seluruh level organisasi. Setiap karyawan dilatih untuk mengidentifikasi dan melaporkan potensi risiko operasional. Kami juga mengimplementasikan sistem RCSA (Risk Control Self Assessment) secara berkala di setiap unit kerja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO KEPATUHAN -->
+        <div id="kepatuhan" class="tab-content">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon kepatuhan">
+                            <span class="material-icons">verified_user</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Kepatuhan</h2>
+                            <p>Risiko akibat BPR tidak mematuhi dan/atau tidak melaksanakan peraturan perundang-undangan dan ketentuan lain yang berlaku</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Kepatuhan adalah risiko yang timbul akibat BPR tidak mematuhi dan/atau tidak melaksanakan peraturan perundang-undangan dan ketentuan lain yang berlaku, termasuk prinsip syariah bagi BPR yang melaksanakan kegiatan usaha berdasarkan prinsip syariah.</p>
+
+                        <h3>Sumber Risiko Kepatuhan</h3>
+                        <ul>
+                            <li><strong>Ketidakpatuhan terhadap Regulasi:</strong> Pelanggaran terhadap peraturan OJK, BI, atau perundangan lainnya</li>
+                            <li><strong>Ketidaktahuan Regulasi:</strong> Kurangnya pemahaman atau sosialisasi terhadap regulasi yang berlaku</li>
+                            <li><strong>Implementasi yang Tidak Tepat:</strong> Kesalahan dalam menerapkan ketentuan regulasi dalam operasional</li>
+                            <li><strong>Perubahan Regulasi:</strong> Keterlambatan adaptasi terhadap perubahan atau regulasi baru</li>
+                            <li><strong>Konflik Kepentingan:</strong> Situasi yang dapat mendorong pelanggaran karena kepentingan pribadi atau bisnis</li>
+                            <li><strong>Lemahnya Budaya Kepatuhan:</strong> Kurangnya komitmen manajemen dan karyawan terhadap kepatuhan</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Kepatuhan</h4>
+                            <ul>
+                                <li>Sanksi administratif dari regulator (teguran, denda, pembekuan kegiatan)</li>
+                                <li>Sanksi pidana bagi individu atau korporasi</li>
+                                <li>Kerugian finansial akibat denda atau kompensasi</li>
+                                <li>Kerusakan reputasi dan hilangnya kepercayaan stakeholder</li>
+                                <li>Pencabutan izin usaha pada kasus ekstrem</li>
+                                <li>Penurunan nilai perusahaan dan kepercayaan investor</li>
+                                <li>Gangguan operasional dan biaya perbaikan</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Kepatuhan</h3>
+                        <ol>
+                            <li><strong>Fungsi Kepatuhan yang Independen:</strong>
+                                <ul>
+                                    <li>Pembentukan Unit Kerja Kepatuhan yang independen</li>
+                                    <li>Direktur Kepatuhan dengan wewenang memadai</li>
+                                    <li>Akses langsung kepada Dewan Komisaris</li>
+                                </ul>
+                            </li>
+                            <li><strong>Kebijakan dan Prosedur:</strong>
+                                <ul>
+                                    <li>Penyusunan compliance manual yang komprehensif</li>
+                                    <li>SOP yang selaras dengan regulasi</li>
+                                    <li>Update berkala sesuai perubahan regulasi</li>
+                                </ul>
+                            </li>
+                            <li><strong>Sosialisasi dan Pelatihan:</strong>
+                                <ul>
+                                    <li>Program edukasi regulasi secara berkala</li>
+                                    <li>Training khusus untuk unit terkait</li>
+                                    <li>Penyebaran informasi regulasi baru</li>
+                                </ul>
+                            </li>
+                            <li><strong>Monitoring dan Testing:</strong>
+                                <ul>
+                                    <li>Compliance testing secara periodik</li>
+                                    <li>Review kepatuhan terhadap kebijakan internal</li>
+                                    <li>Compliance checklist untuk aktivitas kritis</li>
+                                </ul>
+                            </li>
+                            <li><strong>Regulatory Change Management:</strong>
+                                <ul>
+                                    <li>Sistem tracking perubahan regulasi</li>
+                                    <li>Gap analysis terhadap regulasi baru</li>
+                                    <li>Action plan implementasi regulasi</li>
+                                </ul>
+                            </li>
+                            <li><strong>Budaya Kepatuhan:</strong>
+                                <ul>
+                                    <li>Tone from the top dari Direksi dan Komisaris</li>
+                                    <li>Reward and punishment system</li>
+                                    <li>Whistleblowing system yang efektif</li>
+                                </ul>
+                            </li>
+                            <li><strong>Pelaporan dan Komunikasi:</strong>
+                                <ul>
+                                    <li>Laporan kepatuhan berkala kepada Direksi</li>
+                                    <li>Komunikasi dengan regulator</li>
+                                    <li>Dokumentasi compliance activities</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Kepatuhan</h4>
+                            <ul>
+                                <li><strong>Compliance Violations:</strong> Jumlah pelanggaran regulasi per periode</li>
+                                <li><strong>Regulatory Sanctions:</strong> Jumlah dan nilai sanksi dari regulator</li>
+                                <li><strong>Compliance Testing Results:</strong> Persentase ketidaksesuaian dari testing</li>
+                                <li><strong>Training Completion Rate:</strong> Persentase karyawan yang mengikuti training kepatuhan</li>
+                                <li><strong>Policy Exception:</strong> Jumlah pengecualian terhadap kebijakan</li>
+                                <li><strong>Overdue Regulatory Report:</strong> Jumlah keterlambatan pelaporan regulasi</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro menempatkan kepatuhan sebagai prioritas utama dalam setiap keputusan bisnis. Kami memiliki Compliance Calendar untuk memastikan semua kewajiban regulasi terpenuhi tepat waktu, serta melakukan self-assessment kepatuhan secara berkala untuk memastikan implementasi yang konsisten.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO LIKUIDITAS -->
+        <div id="likuiditas" class="tab-content">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon likuiditas">
+                            <span class="material-icons">water_drop</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Likuiditas</h2>
+                            <p>Risiko akibat ketidakmampuan BPR untuk memenuhi kewajiban yang jatuh tempo dari sumber pendanaan arus kas dan/atau aset likuid berkualitas tinggi</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Likuiditas adalah risiko akibat ketidakmampuan BPR untuk memenuhi kewajiban yang jatuh tempo dari sumber pendanaan arus kas dan/atau dari aset likuid berkualitas tinggi yang dapat diagunkan, tanpa mengganggu aktivitas dan kondisi keuangan BPR.</p>
+
+                        <h3>Jenis Risiko Likuiditas</h3>
+                        <ul>
+                            <li><strong>Funding Liquidity Risk:</strong> Risiko ketidakmampuan memperoleh dana untuk memenuhi kewajiban yang jatuh tempo</li>
+                            <li><strong>Market Liquidity Risk:</strong> Risiko kesulitan menjual aset tanpa mengalami kerugian signifikan akibat market depth yang terbatas</li>
+                            <li><strong>Time Liquidity Risk:</strong> Risiko ketidaksesuaian waktu (maturity mismatch) antara aset dan liabilitas</li>
+                        </ul>
+
+                        <h3>Sumber Risiko Likuiditas</h3>
+                        <ul>
+                            <li><strong>Penarikan Dana Besar-besaran:</strong> Withdrawal massal dari nasabah (run on the bank)</li>
+                            <li><strong>Mismatch Asset-Liability:</strong> Ketidaksesuaian jatuh tempo aset dan liabilitas</li>
+                            <li><strong>Konsentrasi Pendanaan:</strong> Ketergantungan pada sumber pendanaan tertentu</li>
+                            <li><strong>Pertumbuhan Kredit Berlebihan:</strong> Ekspansi kredit yang tidak diimbangi dengan pertumbuhan dana</li>
+                            <li><strong>Kegagalan Counterparty:</strong> Gagalnya pihak ketiga memenuhi kewajiban kepada bank</li>
+                            <li><strong>Krisis Kepercayaan:</strong> Hilangnya kepercayaan nasabah atau pasar terhadap bank</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Likuiditas</h4>
+                            <ul>
+                                <li>Ketidakmampuan memenuhi penarikan dana nasabah</li>
+                                <li>Forced sale of assets dengan kerugian</li>
+                                <li>Gangguan operasional dan hilangnya kesempatan bisnis</li>
+                                <li>Kerusakan reputasi dan hilangnya kepercayaan</li>
+                                <li>Kesulitan mendapatkan pendanaan baru</li>
+                                <li>Peningkatan cost of fund</li>
+                                <li>Pada kondisi ekstrem dapat menyebabkan insolvency</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Likuiditas</h3>
+                        <ol>
+                            <li><strong>Manajemen Aset-Liabilitas (ALM):</strong>
+                                <ul>
+                                    <li>Analisis maturity gap secara berkala</li>
+                                    <li>Penetapan limit untuk mismatch</li>
+                                    <li>Optimalisasi struktur aset dan liabilitas</li>
+                                </ul>
+                            </li>
+                            <li><strong>Likuiditas Buffer:</strong>
+                                <ul>
+                                    <li>Mempertahankan GWM (Giro Wajib Minimum) sesuai ketentuan</li>
+                                    <li>Secondary reserve dalam bentuk aset likuid</li>
+                                    <li>Kas dan setara kas yang memadai</li>
+                                </ul>
+                            </li>
+                            <li><strong>Diversifikasi Pendanaan:</strong>
+                                <ul>
+                                    <li>Diversifikasi sumber pendanaan</li>
+                                    <li>Hindari konsentrasi pada deposito berjangka pendek</li>
+                                    <li>Pengembangan base dana murah (tabungan, giro)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Contingency Funding Plan (CFP):</strong>
+                                <ul>
+                                    <li>Identifikasi skenario krisis likuiditas</li>
+                                    <li>Rencana aksi untuk setiap skenario</li>
+                                    <li>Sumber pendanaan darurat (emergency funding)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Monitoring dan Early Warning:</strong>
+                                <ul>
+                                    <li>Monitoring posisi likuiditas harian</li>
+                                    <li>Proyeksi arus kas jangka pendek dan menengah</li>
+                                    <li>Early warning indicators untuk potensi krisis</li>
+                                </ul>
+                            </li>
+                            <li><strong>Stress Testing:</strong>
+                                <ul>
+                                    <li>Simulasi berbagai skenario stress</li>
+                                    <li>Assessment dampak terhadap likuiditas</li>
+                                    <li>Evaluasi kecukupan liquidity buffer</li>
+                                </ul>
+                            </li>
+                            <li><strong>Limit dan Policy:</strong>
+                                <ul>
+                                    <li>Penetapan limit likuiditas (LDR, Cash Ratio)</li>
+                                    <li>Kebijakan pricing dana dan kredit</li>
+                                    <li>Approval untuk transaksi besar</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Likuiditas</h4>
+                            <ul>
+                                <li><strong>LDR (Loan to Deposit Ratio):</strong> Rasio kredit terhadap DPK (target: 78%-92%)</li>
+                                <li><strong>Cash Ratio:</strong> Rasio kas terhadap dana pihak ketiga (minimum 3%)</li>
+                                <li><strong>Maturity Gap:</strong> Selisih jatuh tempo aset dan liabilitas</li>
+                                <li><strong>Large Depositor Concentration:</strong> Konsentrasi deposito besar</li>
+                                <li><strong>Funding Sources Diversification:</strong> Tingkat diversifikasi sumber dana</li>
+                                <li><strong>Liquid Asset Ratio:</strong> Rasio aset likuid terhadap total aset</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro menerapkan prinsip prudent liquidity management dengan mempertahankan cushion likuiditas di atas minimum regulasi. Kami melakukan daily monitoring posisi likuiditas dan stress testing berkala untuk memastikan ketahanan terhadap berbagai kondisi pasar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO REPUTASI -->
+        <div id="reputasi" class="tab-content">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon reputasi">
+                            <span class="material-icons">stars</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Reputasi</h2>
+                            <p>Risiko akibat menurunnya tingkat kepercayaan stakeholder yang bersumber dari persepsi negatif terhadap BPR</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Reputasi adalah risiko akibat menurunnya tingkat kepercayaan stakeholder yang bersumber dari persepsi negatif terhadap BPR. Reputasi merupakan aset tidak berwujud yang sangat berharga dan sekali rusak akan sulit untuk dipulihkan.</p>
+
+                        <h3>Sumber Risiko Reputasi</h3>
+                        <ul>
+                            <li><strong>Layanan yang Buruk:</strong> Kualitas pelayanan yang tidak memenuhi ekspektasi nasabah</li>
+                            <li><strong>Fraud atau Skandal:</strong> Terungkapnya kasus penipuan atau skandal internal</li>
+                            <li><strong>Pelanggaran Regulasi:</strong> Sanksi dari regulator yang dipublikasikan</li>
+                            <li><strong>Masalah Keuangan:</strong> Kondisi keuangan yang memburuk atau gagal bayar</li>
+                            <li><strong>Publikasi Negatif:</strong> Pemberitaan negatif di media massa atau sosial media</li>
+                            <li><strong>Kegagalan Produk:</strong> Produk atau layanan yang tidak sesuai atau merugikan nasabah</li>
+                            <li><strong>Perilaku Karyawan:</strong> Tindakan tidak etis dari karyawan yang tercium publik</li>
+                            <li><strong>Isu Lingkungan/Sosial:</strong> Praktik bisnis yang dianggap tidak bertanggung jawab</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Reputasi</h4>
+                            <ul>
+                                <li>Hilangnya kepercayaan nasabah dan penarikan dana massal</li>
+                                <li>Kesulitan menarik nasabah baru</li>
+                                <li>Penurunan pangsa pasar dan pendapatan</li>
+                                <li>Kesulitan mendapatkan pendanaan atau investasi</li>
+                                <li>Peningkatan cost of fund karena risk premium</li>
+                                <li>Kesulitan merekrut dan mempertahankan talenta</li>
+                                <li>Intensifikasi pengawasan dari regulator</li>
+                                <li>Penurunan nilai perusahaan secara keseluruhan</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Reputasi</h3>
+                        <ol>
+                            <li><strong>Kualitas Layanan Prima:</strong>
+                                <ul>
+                                    <li>Standar service excellence yang tinggi</li>
+                                    <li>Training customer service berkala</li>
+                                    <li>Monitoring kepuasan nasabah</li>
+                                    <li>Sistem complaint handling yang responsif</li>
+                                </ul>
+                            </li>
+                            <li><strong>Good Corporate Governance (GCG):</strong>
+                                <ul>
+                                    <li>Penerapan prinsip transparansi, akuntabilitas, responsibilitas</li>
+                                    <li>Kode etik yang jelas dan ditegakkan</li>
+                                    <li>Mekanisme whistleblowing yang efektif</li>
+                                    <li>Tone from the top yang kuat</li>
+                                </ul>
+                            </li>
+                            <li><strong>Manajemen Krisis dan Komunikasi:</strong>
+                                <ul>
+                                    <li>Crisis management plan yang komprehensif</li>
+                                    <li>Tim manajemen krisis yang terlatih</li>
+                                    <li>Protokol komunikasi krisis</li>
+                                    <li>Media monitoring dan social listening</li>
+                                </ul>
+                            </li>
+                            <li><strong>Kepatuhan dan Integritas:</strong>
+                                <ul>
+                                    <li>Zero tolerance terhadap fraud dan pelanggaran</li>
+                                    <li>Compliance culture yang kuat</li>
+                                    <li>Transparansi dalam pelaporan</li>
+                                </ul>
+                            </li>
+                            <li><strong>Corporate Social Responsibility (CSR):</strong>
+                                <ul>
+                                    <li>Program CSR yang berkelanjutan</li>
+                                    <li>Kontribusi positif kepada masyarakat</li>
+                                    <li>Praktik bisnis yang bertanggung jawab</li>
+                                </ul>
+                            </li>
+                            <li><strong>Brand Management:</strong>
+                                <ul>
+                                    <li>Konsistensi brand image positif</li>
+                                    <li>Komunikasi proaktif dengan stakeholder</li>
+                                    <li>Publikasi prestasi dan achievement</li>
+                                </ul>
+                            </li>
+                            <li><strong>Monitoring dan Assessment:</strong>
+                                <ul>
+                                    <li>Reputation tracking dan survei persepsi</li>
+                                    <li>Social media sentiment analysis</li>
+                                    <li>Media coverage monitoring</li>
+                                    <li>Early warning system untuk isu reputasi</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Reputasi</h4>
+                            <ul>
+                                <li><strong>Customer Satisfaction Score:</strong> Index kepuasan nasabah (target: > 80%)</li>
+                                <li><strong>Net Promoter Score (NPS):</strong> Kemauan nasabah merekomendasikan bank</li>
+                                <li><strong>Customer Complaint Rate:</strong> Jumlah keluhan per 1000 nasabah</li>
+                                <li><strong>Media Coverage Sentiment:</strong> Rasio berita positif vs negatif</li>
+                                <li><strong>Social Media Sentiment:</strong> Analisis sentiment di social media</li>
+                                <li><strong>Employee Satisfaction:</strong> Tingkat kepuasan karyawan</li>
+                                <li><strong>Regulatory Violations:</strong> Jumlah dan severity pelanggaran regulasi</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro menjaga reputasi melalui komitmen terhadap integritas dan pelayanan prima. Kami secara aktif membangun hubungan baik dengan semua stakeholder, transparan dalam komunikasi, dan responsif terhadap feedback. Reputasi yang baik adalah hasil dari konsistensi perbuatan baik dalam jangka panjang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RISIKO STRATEJIK -->
+        <div id="stratejik" class="tab-content">
+            <div class="content-section">
+                <div class="content-wrapper">
+                    <div class="risk-header">
+                        <div class="risk-icon stratejik">
+                            <span class="material-icons">flag</span>
+                        </div>
+                        <div class="risk-header-text">
+                            <h2>Risiko Stratejik</h2>
+                            <p>Risiko akibat ketidaktepatan dalam pengambilan dan/atau pelaksanaan strategi perusahaan termasuk kurangnya responsivitas terhadap perubahan eksternal</p>
+                        </div>
+                    </div>
+
+                    <div class="content-text">
+                        <p>Risiko Stratejik adalah risiko akibat ketidaktepatan dalam pengambilan dan/atau pelaksanaan suatu keputusan strategis serta kegagalan dalam mengantisipasi perubahan lingkungan bisnis. Risiko ini dapat berdampak fundamental terhadap kelangsungan usaha bank.</p>
+
+                        <h3>Sumber Risiko Stratejik</h3>
+                        <ul>
+                            <li><strong>Strategi Bisnis yang Salah:</strong> Penetapan strategi yang tidak sesuai dengan kondisi pasar atau kemampuan bank</li>
+                            <li><strong>Implementasi yang Buruk:</strong> Kegagalan dalam mengeksekusi strategi yang telah ditetapkan</li>
+                            <li><strong>Kurang Responsif terhadap Perubahan:</strong> Lambat beradaptasi dengan perubahan teknologi, regulasi, atau preferensi nasabah</li>
+                            <li><strong>Kompetisi yang Intensif:</strong> Tekanan dari kompetitor yang lebih inovatif atau agresif</li>
+                            <li><strong>Disruption Teknologi:</strong> Munculnya fintech atau inovasi yang mengubah landscape industri</li>
+                            <li><strong>Perubahan Regulasi:</strong> Regulasi baru yang mempengaruhi model bisnis</li>
+                            <li><strong>Kondisi Makro Ekonomi:</strong> Perubahan kondisi ekonomi yang tidak diantisipasi</li>
+                            <li><strong>Kesalahan M&A atau Ekspansi:</strong> Akuisisi atau ekspansi yang tidak tepat</li>
+                        </ul>
+
+                        <div class="danger-box">
+                            <h4><span class="material-icons">warning</span> Dampak Risiko Stratejik</h4>
+                            <ul>
+                                <li>Kehilangan competitive advantage dan market share</li>
+                                <li>Penurunan profitabilitas jangka panjang</li>
+                                <li>Inefisiensi operasional dan pemborosan sumber daya</li>
+                                <li>Missed opportunities dan tertinggal dari kompetitor</li>
+                                <li>Penurunan nilai perusahaan</li>
+                                <li>Kesulitan adaptasi dengan perubahan industri</li>
+                                <li>Pada kondisi ekstrem dapat mengancam kelangsungan usaha</li>
+                            </ul>
+                        </div>
+
+                        <h3>Strategi Mitigasi Risiko Stratejik</h3>
+                        <ol>
+                            <li><strong>Perencanaan Strategis yang Robust:</strong>
+                                <ul>
+                                    <li>Analisis SWOT yang komprehensif</li>
+                                    <li>Environmental scanning (PESTLE analysis)</li>
+                                    <li>Competitive intelligence dan benchmarking</li>
+                                    <li>Scenario planning untuk berbagai kemungkinan</li>
+                                </ul>
+                            </li>
+                            <li><strong>Governance yang Kuat:</strong>
+                                <ul>
+                                    <li>Peran aktif Dewan Komisaris dalam strategic oversight</li>
+                                    <li>Board diversity untuk perspektif yang beragam</li>
+                                    <li>Strategic committee untuk review berkala</li>
+                                </ul>
+                            </li>
+                            <li><strong>Strategic Alignment:</strong>
+                                <ul>
+                                    <li>Keselarasan antara strategi, struktur, dan kultur</li>
+                                    <li>Cascading strategic objectives ke seluruh organisasi</li>
+                                    <li>KPI yang terukur untuk monitoring pencapaian</li>
+                                </ul>
+                            </li>
+                            <li><strong>Innovation dan Adaptability:</strong>
+                                <ul>
+                                    <li>Budaya inovasi dan continuous improvement</li>
+                                    <li>Investment dalam teknologi dan digital transformation</li>
+                                    <li>Agile organization untuk quick response</li>
+                                </ul>
+                            </li>
+                            <li><strong>Risk-Adjusted Performance:</strong>
+                                <ul>
+                                    <li>Pertimbangan risiko dalam setiap keputusan strategis</li>
+                                    <li>Stress testing terhadap rencana strategis</li>
+                                    <li>Contingency plan untuk strategi alternatif</li>
+                                </ul>
+                            </li>
+                            <li><strong>Strategic Review Berkala:</strong>
+                                <ul>
+                                    <li>Quarterly business review untuk monitoring progress</li>
+                                    <li>Annual strategic planning review dan update</li>
+                                    <li>Post-implementation review untuk major initiatives</li>
+                                </ul>
+                            </li>
+                            <li><strong>Talent Management:</strong>
+                                <ul>
+                                    <li>Recruitment dan development of strategic talent</li>
+                                    <li>Succession planning untuk posisi kunci</li>
+                                    <li>Leadership development program</li>
+                                </ul>
+                            </li>
+                            <li><strong>Stakeholder Engagement:</strong>
+                                <ul>
+                                    <li>Regular communication dengan stakeholder</li>
+                                    <li>Customer insight untuk product development</li>
+                                    <li>Partnership dan collaboration strategy</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="info-box">
+                            <h4><span class="material-icons">info</span> Key Risk Indicators (KRI) Risiko Stratejik</h4>
+                            <ul>
+                                <li><strong>Market Share:</strong> Perubahan pangsa pasar dibanding kompetitor</li>
+                                <li><strong>ROA/ROE Trend:</strong> Trend profitabilitas jangka panjang</li>
+                                <li><strong>New Product Success Rate:</strong> Tingkat keberhasilan produk baru</li>
+                                <li><strong>Customer Growth Rate:</strong> Pertumbuhan jumlah nasabah</li>
+                                <li><strong>Cost-to-Income Ratio:</strong> Efisiensi operasional</li>
+                                <li><strong>Strategic Initiative Achievement:</strong> % pencapaian inisiatif strategis</li>
+                                <li><strong>Digital Adoption Rate:</strong> Tingkat adopsi layanan digital</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4><span class="material-icons">lightbulb</span> Best Practices</h4>
+                            <p>PT BPR Bank Daerah Bojonegoro menerapkan strategic risk management dengan melakukan review dan adjustment strategi secara berkala sesuai dinamika pasar. Kami fokus pada sustainable growth dengan mempertimbangkan risk-return trade-off dalam setiap keputusan strategis, serta terus berinovasi untuk tetap relevan di era digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // === TAB SWITCHING ===
+        function switchTab(tabName, btn) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            // Add active class to clicked button
+            if (btn) btn.classList.add('active');
+            // Update URL hash
+            window.location.hash = tabName;
+            // Scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // === HASH NAVIGATION ON LOAD ===
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            const validTabs = ['kredit', 'operasional', 'kepatuhan', 'likuiditas', 'reputasi', 'stratejik'];
+            
+            if (validTabs.includes(hash)) {
+                // Find the button index
+                const tabIndex = validTabs.indexOf(hash);
+                const buttons = document.querySelectorAll('.tab-btn');
+                
+                // Hide all tabs first
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                
+                // Show selected tab
+                document.getElementById(hash).classList.add('active');
+                buttons[tabIndex].classList.add('active');
+            }
+        });
+
+        // === USER PROFILE ===
+        window.addEventListener('DOMContentLoaded', () => {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            
+            if (userData) {
+                const userNameElement = document.getElementById('userName');
+                const userRoleElement = document.getElementById('userRole');
+                const userAvatarElement = document.getElementById('userAvatar');
+                
+                if (userNameElement) userNameElement.textContent = userData.nama || 'User';
+                if (userRoleElement) userRoleElement.textContent = userData.jabatan || 'User';
+                if (userAvatarElement) {
+                    const initial = (userData.nama || 'U').charAt(0).toUpperCase();
+                    userAvatarElement.textContent = initial;
+                }
+            }
+        });
+
+        // === HAMBURGER MENU ===
+        const hamburger = document.getElementById('hamburger');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        }
+
+        // === NAVBAR SCROLL EFFECT ===
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

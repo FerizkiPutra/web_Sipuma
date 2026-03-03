@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Risiko - SIPUMA | PT BPR Bank Daerah Bojonegoro</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR - Same as kepatuhan.html */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .dropdown-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown:hover > .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .dropdown:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+            position: relative;
+        }
+
+        .dropdown-menu > li > a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu > li > a .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background: var(--light);
+            color: var(--primary);
+            padding-left: 2rem;
+        }
+
+        .dropdown-menu .material-icons {
+            font-size: 20px;
+            color: var(--gray);
+        }
+
+        .dropdown-menu > li > a:hover .material-icons {
+            color: var(--primary);
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu > a .arrow-right {
+            margin-left: auto;
+            font-size: 18px;
+        }
+
+        .dropdown-submenu > .dropdown-menu {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            margin-top: 0;
+            margin-left: 0.5rem;
+            z-index: 1002;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .dropdown-submenu .dropdown-submenu > .dropdown-menu {
+            z-index: 1003;
+        }
+
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .user-dropdown a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* HAMBURGER MENU */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            background: var(--danger);
+            color: white;
+        }
+
+        .mobile-menu-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .mobile-menu-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .mobile-menu-content {
+            padding: 1rem 0;
+        }
+
+        .mobile-menu-content ul {
+            list-style: none;
+        }
+
+        .mobile-menu-content > ul > li {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu-content a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mobile-menu-content a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .mobile-menu-content .material-icons {
+            font-size: 20px;
+        }
+
+        /* Mobile Dropdown */
+        .mobile-dropdown {
+            position: relative;
+        }
+
+        .mobile-dropdown > a {
+            cursor: pointer;
+        }
+
+        .mobile-dropdown-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .mobile-dropdown.active > .mobile-dropdown-menu {
+            max-height: 1000px;
+        }
+
+        .mobile-dropdown-menu a {
+            padding-left: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        .mobile-dropdown-menu .material-icons {
+            font-size: 18px;
+        }
+
+        /* Nested Mobile Dropdown */
+        .mobile-dropdown-menu .mobile-dropdown > a {
+            padding-left: 3rem;
+        }
+
+        .mobile-dropdown-menu .mobile-dropdown .mobile-dropdown-menu a {
+            padding-left: 4rem;
+            font-size: 0.85rem;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 70px;
+            background: white;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* RISK LEVEL INDICATOR */
+        .risk-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .risk-level-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .risk-level-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .risk-level-card.low {
+            border-color: var(--primary-light);
+        }
+
+        .risk-level-card.medium {
+            border-color: var(--warning);
+        }
+
+        .risk-level-card.high {
+            border-color: var(--danger);
+        }
+
+        .risk-level-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-level-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .risk-level-card.low .risk-level-value {
+            color: var(--primary-light);
+        }
+
+        .risk-level-card.medium .risk-level-value {
+            color: var(--warning);
+        }
+
+        .risk-level-card.high .risk-level-value {
+            color: var(--danger);
+        }
+
+        .risk-level-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* CATEGORY GRID */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--danger);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-icon .material-icons {
+            font-size: 35px;
+            color: white;
+        }
+
+        .category-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .category-card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-items {
+            list-style: none;
+        }
+
+        .category-items li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .category-items li:last-child {
+            border-bottom: none;
+        }
+
+        .category-items li:hover {
+            color: var(--danger);
+            padding-left: 0.5rem;
+        }
+
+        .category-items li .material-icons {
+            font-size: 18px;
+            color: var(--danger);
+        }
+
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--danger);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .view-all-btn:hover {
+            background: #991b1b;
+            transform: translateX(5px);
+        }
+
+        /* INFO SECTION */
+        .info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .info-content {
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .info-content p {
+            margin-bottom: 1rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .info-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--light);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-list li .material-icons {
+            color: var(--danger);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .info-list strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+
+        .info-list p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .risk-levels {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../assets/images/logo/Logo.png" alt="SIPUMA Logo" class="logo-img">
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../app.html">Beranda</a></li>
+                
+                <!-- Kepatuhan Dropdown -->
+                <li class="dropdown">
+                    <a href="../kepatuhan/kepatuhan.html" class="dropdown-toggle">
+                        Kepatuhan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">gavel</span>
+                                    <span>Regulasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown-submenu">
+                                    <a href="#">
+                                        <span class="icon-text">
+                                            <span class="material-icons">business</span>
+                                            <span>Regulasi Internal</span>
+                                        </span>
+                                        <span class="material-icons arrow-right">chevron_right</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">description</span><span>Peraturan Perusahaan</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Kerja</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>SK/SE</span></span></a></li>
+                                        <li><a href="#"><span class="icon-text"><span class="material-icons">verified</span><span>ISO SMM 9001-2015</span></span></a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">public</span><span>Regulasi Eksternal</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Summary Regulasi</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">corporate_fare</span>
+                                    <span>Tata Kelola</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">visibility</span><span>Visi, Misi & Budaya</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">account_tree</span><span>Struktur Organisasi</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">work_outline</span><span>Tata Kerja / Jobdesc</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">summarize</span><span>Laporan Tata Kelola</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">rate_review</span><span>Opini SKKMR</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">school</span><span>Materi Pelatihan & Sosialisasi</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Manajemen Risiko Dropdown - ACTIVE -->
+                <li class="dropdown">
+                    <a href="manajemen-risiko.html" class="dropdown-toggle" style="color: var(--danger);">
+                        Manajemen Risiko
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="komite.html"><span class="icon-text"><span class="material-icons">groups</span><span>Komite Manajemen Risiko</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">tune</span><span>Parameter Risiko</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">assessment</span><span>Penilaian Risiko</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">warning</span>
+                                    <span>Potensi Risiko</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">credit_score</span><span>Risiko Kredit</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">settings</span><span>Risiko Operasional</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">verified_user</span><span>Risiko Kepatuhan</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">water_drop</span><span>Risiko Likuiditas</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">stars</span><span>Risiko Reputasi</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">flag</span><span>Risiko Stratejik</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">list_alt</span><span>Register Risiko</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- APU PPT Dropdown -->
+                <li class="dropdown">
+                    <a href="../apuppt/apu-ppt.html" class="dropdown-toggle">
+                        Penerapan APU PPT & P3SPM
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">work</span><span>Unit Kerja Khusus</span></span></a></li>
+                        <li class="dropdown-submenu">
+                            <a href="#">
+                                <span class="icon-text">
+                                    <span class="material-icons">person_search</span>
+                                    <span>Identifikasi & Klasifikasi</span>
+                                </span>
+                                <span class="material-icons arrow-right">chevron_right</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">fact_check</span><span>Cek SRA & NRA</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">list</span><span>Daftar DTTOT</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">folder_special</span><span>Daftar PPPSPM</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">warning_amber</span><span>Daftar Terduga Pinjol</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">shield</span><span>Daftar PEP</span></span></a></li>
+                                <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Upload Data EDD</span></span></a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">inventory</span><span>Laporan Daftar WIC & BO</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">update</span><span>Laporan Pengkinian Data</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">receipt_long</span><span>Laporan Transaksi Keuangan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">cloud_upload</span><span>Sistem Pelaporan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">report</span><span>Whistle-Blowing System</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">article</span><span>AML Newsletter</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Produk Dropdown -->
+                <li class="dropdown">
+                    <a href="../produk/produk.html" class="dropdown-toggle">
+                        Produk
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">credit_card</span><span>Kredit</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">account_balance_wallet</span><span>Dana</span></span></a></li>
+                    </ul>
+                </li>
+                
+                <!-- Pelaporan Dropdown -->
+                <li class="dropdown">
+                    <a href="#pelaporan" class="dropdown-toggle">
+                        Pelaporan
+                        <span class="material-icons dropdown-icon">expand_more</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">event_note</span><span>Jadwal Laporan</span></span></a></li>
+                        <li><a href="#"><span class="icon-text"><span class="material-icons">menu_book</span><span>Pedoman Laporan</span></span></a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-role" id="userRole">User</div>
+                </div>
+                <span class="material-icons">expand_more</span>
+                
+                <!-- User Dropdown -->
+                <div class="user-dropdown">
+                    <a href="#profile">
+                        <span class="material-icons">person</span>
+                        <span>Profil Saya</span>
+                    </a>
+                    <a href="#settings">
+                        <span class="material-icons">settings</span>
+                        <span>Pengaturan</span>
+                    </a>
+                    <a href="../index.html" id="logoutBtn">
+                        <span class="material-icons">logout</span>
+                        <span>Keluar</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h3>Menu</h3>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="../app.html"><span class="material-icons">dashboard</span> Dashboard</a></li>
+                
+                <!-- Kepatuhan Mobile -->
+                <li class="mobile-dropdown">
+                    <a onclick="toggleMobileDropdown(this)">
+                        <span><span class="material-icons">business_center</span> Kepatuhan</span>
+                        <span class="material-icons">expand_more</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="#"><span class="material-icons">gavel</span> Regulasi</a></li>
+                        <li><a href="#"><span class="material-icons">corporate_fare</span> Tata Kelola</a></li>
+                        <li><a href="#"><span class="material-icons">rate_review</span> Opini SKKMR</a></li>
+                        <li><a href="#"><span class="material-icons">school</span> Materi Pelatihan</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Manajemen Risiko Mobile -->
+                <li class="mobile-dropdown">
+                    <a onclick="toggleMobileDropdown(this)">
+                        <span><span class="material-icons">warning</span> Manajemen Risiko</span>
+                        <span class="material-icons">expand_more</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="#"><span class="material-icons">groups</span> Komite Manajemen Risiko</a></li>
+                        <li><a href="#"><span class="material-icons">tune</span> Parameter Risiko</a></li>
+                        <li><a href="#"><span class="material-icons">assessment</span> Penilaian Risiko</a></li>
+                        <li class="mobile-dropdown">
+                            <a onclick="toggleMobileDropdown(this)">
+                                <span><span class="material-icons">warning</span> Potensi Risiko</span>
+                                <span class="material-icons">expand_more</span>
+                            </a>
+                            <ul class="mobile-dropdown-menu">
+                                <li><a href="#"><span class="material-icons">credit_score</span> Risiko Kredit</a></li>
+                                <li><a href="#"><span class="material-icons">settings</span> Risiko Operasional</a></li>
+                                <li><a href="#"><span class="material-icons">verified_user</span> Risiko Kepatuhan</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#"><span class="material-icons">list_alt</span> Register Risiko</a></li>
+                    </ul>
+                </li>
+                
+                <!-- APU PPT Mobile -->
+                <li class="mobile-dropdown">
+                    <a onclick="toggleMobileDropdown(this)">
+                        <span><span class="material-icons">security</span> APU PPT & P3SPM</span>
+                        <span class="material-icons">expand_more</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="#"><span class="material-icons">work</span> Unit Kerja Khusus</a></li>
+                        <li><a href="#"><span class="material-icons">person_search</span> Identifikasi</a></li>
+                        <li><a href="#"><span class="material-icons">inventory</span> Laporan WIC & BO</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Produk Mobile -->
+                <li class="mobile-dropdown">
+                    <a onclick="toggleMobileDropdown(this)">
+                        <span><span class="material-icons">shopping_bag</span> Produk</span>
+                        <span class="material-icons">expand_more</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="#"><span class="material-icons">credit_card</span> Kredit</a></li>
+                        <li><a href="#"><span class="material-icons">account_balance_wallet</span> Dana</a></li>
+                    </ul>
+                </li>
+                
+                <!-- Pelaporan Mobile -->
+                <li class="mobile-dropdown">
+                    <a onclick="toggleMobileDropdown(this)">
+                        <span><span class="material-icons">event_note</span> Pelaporan</span>
+                        <span class="material-icons">expand_more</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu">
+                        <li><a href="#"><span class="material-icons">event_note</span> Jadwal Laporan</a></li>
+                        <li><a href="#"><span class="material-icons">menu_book</span> Pedoman Laporan</a></li>
+                    </ul>
+                </li>
+                
+                <!-- User Menu -->
+                <li style="border-top: 2px solid #e5e7eb; margin-top: 1rem; padding-top: 1rem;">
+                    <a href="#profile"><span class="material-icons">person</span> Profil Saya</a>
+                </li>
+                <li><a href="#settings"><span class="material-icons">settings</span> Pengaturan</a></li>
+                <li><a href="../index.html" id="logoutBtnMobile"><span class="material-icons">logout</span> Keluar</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <img src="../assets/images/hero/mana.png" alt="MANAJEMEN RISIKO" class="hero-banner">
+    </section>
+
+        <!-- INFO SECTION -->
+        <div class="info-section">
+            <h2>Tentang Manajemen Risiko</h2>
+            <div class="info-content">
+                <p>
+                    Manajemen Risiko adalah proses identifikasi, pengukuran, pemantauan, dan pengendalian risiko 
+                    yang timbul dari seluruh kegiatan usaha Bank sesuai dengan peraturan OJK dan kebijakan internal.
+                </p>
+                <p>
+                    <strong>Wewenang dan Tanggung Jawab Satuan Kerja Manajemen Risiko meliputi:</strong>
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="material-icons">monitoring</span>
+                        <div>
+                            <strong>Pemantauan Pelaksanaan Kebijakan</strong>
+                            <p>Memantau pelaksanaan kebijakan dan pedoman penerapan Manajemen Risiko yang telah disetujui Direksi</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-icons">assessment</span>
+                        <div>
+                            <strong>Pemantauan Posisi Risiko</strong>
+                            <p>Memantau posisi Risiko secara keseluruhan, per jenis Risiko, dan per jenis aktivitas fungsional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-icons">fact_check</span>
+                        <div>
+                            <strong>Pengkajian Produk Baru</strong>
+                            <p>Mengkaji usulan penerbitan produk dan/atau pelaksanaan aktivitas baru</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-icons">recommend</span>
+                        <div>
+                            <strong>Penyampaian Rekomendasi</strong>
+                            <p>Menyampaikan rekomendasi kepada satuan kerja operasional dan Komite Manajemen Risiko</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="material-icons">summarize</span>
+                        <div>
+                            <strong>Pelaporan Profil Risiko</strong>
+                            <p>Menyusun dan menyampaikan laporan profil Risiko secara berkala kepada Direksi dan Komite Manajemen Risiko</p>
+                        </div>
+                    </li>
+                </ul>
+                <p style="margin-top: 1.5rem; font-style: italic; color: var(--gray); font-size: 0.9rem;">
+                    (PERATURAN OTORITAS JASA KEUANGAN NOMOR 13/POJK.03/2015 TENTANG PENERAPAN MANAJEMEN RISIKO BAGI BANK PERKREDITAN RAKYAT Pasal 17)
+                </p>
+            </div>
+        </div>
+
+        <!-- CATEGORY GRID -->
+        <div class="category-grid">
+            <!-- KOMITE MANAJEMEN RISIKO -->
+            <div class="category-card" onclick="trackAndNavigate('komite-manajemen-risiko.html', 'Komite Manajemen Risiko')">
+                <div class="category-icon">
+                    <span class="material-icons">groups</span>
+                </div>
+                <h3>Komite Manajemen Risiko</h3>
+                <p>Struktur dan fungsi komite pengelola risiko</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Struktur Komite
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Tugas & Tanggung Jawab
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Notulensi Rapat
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Keputusan Komite
+                    </li>
+                </ul>
+                <a href="komite-manajemen-risiko.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- PARAMETER RISIKO -->
+            <div class="category-card" onclick="trackAndNavigate('parameter-risiko.html', 'Parameter Risiko')">
+                <div class="category-icon">
+                    <span class="material-icons">tune</span>
+                </div>
+                <h3>Parameter Risiko</h3>
+                <p>Penetapan batas dan indikator risiko</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Risk Appetite & Tolerance
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Key Risk Indicators (KRI)
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Limit & Threshold
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Scoring & Rating
+                    </li>
+                </ul>
+                <a href="parameter-risiko.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- PENILAIAN RISIKO -->
+            <div class="category-card" onclick="trackAndNavigate('penilaian-risiko.html', 'Penilaian Risiko')">
+                <div class="category-icon">
+                    <span class="material-icons">assessment</span>
+                </div>
+                <h3>Penilaian Risiko</h3>
+                <p>Metodologi dan hasil penilaian risiko</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Self Assessment
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Risk Mapping
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Risk Scoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Hasil Penilaian
+                    </li>
+                </ul>
+                <a href="penilaian-risiko.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO KREDIT -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-kredit.html', 'Risiko Kredit')">
+                <div class="category-icon">
+                    <span class="material-icons">credit_score</span>
+                </div>
+                <h3>Risiko Kredit</h3>
+                <p>Pengelolaan risiko kredit dan pembiayaan</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Kebijakan Kredit
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        NPL Monitoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Kolektibilitas
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Strategi Mitigasi
+                    </li>
+                </ul>
+                <a href="risiko-kredit.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO OPERASIONAL -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-operasional.html', 'Risiko Operasional')">
+                <div class="category-icon">
+                    <span class="material-icons">settings</span>
+                </div>
+                <h3>Risiko Operasional</h3>
+                <p>Identifikasi dan mitigasi risiko operasional</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Business Continuity Plan
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        IT & Cyber Security
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Fraud Prevention
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Loss Event Database
+                    </li>
+                </ul>
+                <a href="risiko-operasional.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO KEPATUHAN -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-kepatuhan.html', 'Risiko Kepatuhan')">
+                <div class="category-icon">
+                    <span class="material-icons">verified_user</span>
+                </div>
+                <h3>Risiko Kepatuhan</h3>
+                <p>Monitoring kepatuhan terhadap regulasi</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Compliance Monitoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Regulatory Updates
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Pelanggaran & Sanksi
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Action Plan
+                    </li>
+                </ul>
+                <a href="risiko-kepatuhan.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO LIKUIDITAS -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-likuiditas.html', 'Risiko Likuiditas')">
+                <div class="category-icon">
+                    <span class="material-icons">water_drop</span>
+                </div>
+                <h3>Risiko Likuiditas</h3>
+                <p>Pengelolaan likuiditas dan cash flow</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Cash Flow Projection
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        LDR Monitoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Funding Strategy
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Contingency Plan
+                    </li>
+                </ul>
+                <a href="risiko-likuiditas.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO REPUTASI -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-reputasi.html', 'Risiko Reputasi')">
+                <div class="category-icon">
+                    <span class="material-icons">stars</span>
+                </div>
+                <h3>Risiko Reputasi</h3>
+                <p>Manajemen reputasi dan brand image</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Media Monitoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Customer Satisfaction
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Complaint Handling
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Crisis Management
+                    </li>
+                </ul>
+                <a href="risiko-reputasi.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- RISIKO STRATEJIK -->
+            <div class="category-card" onclick="trackAndNavigate('risiko-stratejik.html', 'Risiko Stratejik')">
+                <div class="category-icon">
+                    <span class="material-icons">flag</span>
+                </div>
+                <h3>Risiko Stratejik</h3>
+                <p>Evaluasi risiko dalam pencapaian strategi</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Strategic Planning
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Market Analysis
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Competition Monitoring
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Business Model Review
+                    </li>
+                </ul>
+                <a href="risiko-stratejik.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- REGISTER RISIKO -->
+            <div class="category-card" onclick="trackAndNavigate('register-risiko.html', 'Register Risiko')">
+                <div class="category-icon">
+                    <span class="material-icons">list_alt</span>
+                </div>
+                <h3>Register Risiko</h3>
+                <p>Database risiko dan rencana mitigasi</p>
+                <ul class="category-items">
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Risk Register Database
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Mitigation Plans
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Risk Owners
+                    </li>
+                    <li>
+                        <span class="material-icons">chevron_right</span>
+                        Status Tracking
+                    </li>
+                </ul>
+                <a href="register-risiko.html" class="view-all-btn" onclick="event.stopPropagation();">
+                    Lihat Semua
+                    <span class="material-icons">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Manajemen Risiko Handler Script -->
+    <script type="module" src="../assets/js/manajemen-risiko-handler.js"></script>
+
+    <!-- Mobile Menu Handler -->
+    <script>
+        // === HAMBURGER MENU ===
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            hamburger.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        if (hamburger) {
+            hamburger.addEventListener('click', openMobileMenu);
+        }
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+        }
+        if (mobileMenuOverlay) {
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        }
+
+        // Close menu when clicking menu links (except dropdown toggles)
+        document.querySelectorAll('.mobile-menu-content a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.parentElement.classList.contains('mobile-dropdown')) {
+                    closeMobileMenu();
+                }
+            });
+        });
+
+        // Mobile dropdown toggle
+        window.toggleMobileDropdown = function(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('active');
+            
+            // Close other dropdowns at the same level
+            const siblings = parent.parentElement.children;
+            for (let sibling of siblings) {
+                if (sibling !== parent && sibling.classList.contains('mobile-dropdown')) {
+                    sibling.classList.remove('active');
+                }
+            }
+        };
+
+        // Track and Navigate Function
+        window.trackAndNavigate = function(page, category) {
+            console.log('Navigating to:', page, '- Category:', category);
+            window.location.href = page;
+        };
+
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // === NAVBAR SCROLL EFFECT ===
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SIPUMA</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --gray: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--danger), #f87171);
+            color: white;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .user-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* MAIN LAYOUT */
+        .main-container {
+            margin-top: 80px;
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* SIDEBAR - IMPROVED */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .sidebar-header h3 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+            flex: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu a:hover {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), transparent);
+            color: var(--primary);
+        }
+
+        .sidebar-menu a:hover::before {
+            transform: scaleY(1);
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), transparent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-menu a.active::before {
+            transform: scaleY(1);
+        }
+
+        .sidebar-menu .material-icons {
+            font-size: 22px;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+            background: white;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--danger), #f87171);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* CONTENT */
+        .content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        /* SECTION VISIBILITY */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* STATS CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.75rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .stat-icon.primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .stat-icon.warning {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+
+        .stat-icon.danger {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+        }
+
+        .stat-icon.success {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .stat-icon.info {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* WELCOME SECTION */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+
+        .welcome-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-card p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .action-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-card .material-icons {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .action-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ACTIVITY LIST */
+        .activity-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .section-title .material-icons {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-weight: 500;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .activity-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .activity-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .activity-list::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .activity-list::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        .activity-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.access {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .activity-icon.download {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .activity-icon.upload {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .activity-icon.delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .activity-icon.view {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-user {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.35rem;
+            font-size: 0.95rem;
+        }
+
+        .activity-action {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .activity-document {
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .activity-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+
+        .activity-empty .material-icons {
+            font-size: 72px;
+            margin-bottom: 1.5rem;
+            opacity: 0.25;
+            display: block;
+        }
+
+        /* UPLOAD SECTION - Keep existing styles */
+        .upload-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-label .required {
+            color: var(--danger);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* FILE UPLOAD */
+        .file-upload {
+            border: 2px dashed #e5e7eb;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .file-upload-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .file-preview.show {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .file-preview-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-preview-remove:hover {
+            background: #dc2626;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        /* DOCUMENT TABLE */
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background: var(--light);
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge.regulasi {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge.materi {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.apu {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon.view {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .btn-icon.edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .btn-icon.delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* LOADING & NOTIFICATION */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 2.5rem 3rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            background: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 9998;
+            min-width: 350px;
+        }
+
+        .notification.show {
+            display: flex;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(450px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            border-left: 5px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 5px solid var(--danger);
+        }
+
+        .notification.warning {
+            border-left: 5px solid var(--warning);
+        }
+
+        .notification-icon {
+            font-size: 28px;
+        }
+
+        .notification.success .notification-icon {
+            color: var(--success);
+        }
+
+        .notification.error .notification-icon {
+            color: var(--danger);
+        }
+
+        .notification.warning .notification-icon {
+            color: var(--warning);
+        }
+
+        /* USER MANAGEMENT SECTION */
+        .user-table-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .material-icons {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 999;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>SIPUMA Admin</h1>
+                <span class="admin-badge">ADMIN</span>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-info">
+                    <h3 id="userName">Loading...</h3>
+                    <p id="userRole">Administrator</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="active" data-section="dashboard">
+                        <span class="material-icons">dashboard</span>
+                        Dashboard
+                    </a></li>
+                <li><a data-section="activity-logs">
+                        <span class="material-icons">history</span>
+                        Activity Logs
+                    </a></li>
+                <li><a data-section="upload-documents">
+                        <span class="material-icons">cloud_upload</span>
+                        Upload Dokumen
+                    </a></li>
+                <li><a data-section="user-management">
+                        <span class="material-icons">people</span>
+                        User Management
+                    </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span class="material-icons">logout</span>
+                    Keluar
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <!-- ============================================
+                 SECTION 1: DASHBOARD
+            ============================================ -->
+            <div class="content-section active" id="dashboard">
+                <div class="page-header">
+                    <h2 class="page-title">Welcome to Admin Panel</h2>
+                    <p class="page-subtitle">Kelola sistem SIPUMA dengan mudah</p>
+                </div>
+
+                <!-- WELCOME CARD -->
+                <div class="welcome-card">
+                    <h2>Selamat Datang, <span id="welcomeName">Admin</span>! 👋</h2>
+                    <p>Kelola dokumen, monitor aktivitas user, dan atur sistem SIPUMA dari sini. Semua fitur administrasi
+                        dalam satu dashboard yang powerful.</p>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <span class="material-icons">description</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalDocs">0</h3>
+                            <p>Total Dokumen</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <span class="material-icons">people</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <span class="material-icons">download</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalDownloads">0</h3>
+                            <p>Total Downloads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <span class="material-icons">analytics</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalActivities">0</h3>
+                            <p>Total Activities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Quick Actions</h3>
+                <div class="quick-actions">
+                    <div class="action-card" onclick="switchSection('upload-documents')">
+                        <span class="material-icons">cloud_upload</span>
+                        <h3>Upload Dokumen</h3>
+                        <p>Upload dokumen baru ke sistem</p>
+                    </div>
+                    <div class="action-card" onclick="switchSection('activity-logs')">
+                        <span class="material-icons">history</span>
+                        <h3>Lihat Activity Logs</h3>
+                        <p>Monitor aktivitas pengguna</p>
+                    </div>
+                    <div class="action-card" onclick="switchSection('user-management')">
+                        <span class="material-icons">people</span>
+                        <h3>Kelola Users</h3>
+                        <p>Manage user accounts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 2: ACTIVITY LOGS
+            ============================================ -->
+            <div class="content-section" id="activity-logs">
+                <div class="page-header">
+                    <h2 class="page-title">Activity Logs</h2>
+                    <p class="page-subtitle">Monitor semua aktivitas pengguna dalam sistem</p>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <span class="material-icons">analytics</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activityTotal">0</h3>
+                            <p>Total Aktivitas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <span class="material-icons">visibility</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="todayViews">0</h3>
+                            <p>Page Views Hari Ini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <span class="material-icons">download</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="todayDownloads">0</h3>
+                            <p>Downloads Hari Ini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <span class="material-icons">people</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Active Users Today</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVITY LIST -->
+                <div class="activity-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="material-icons">list_alt</span>
+                            Riwayat Aktivitas
+                        </h3>
+                        <div class="filter-group">
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="all">Semua Kategori</option>
+                                <option value="kepatuhan">Kepatuhan</option>
+                                <option value="manajemen">Manajemen Risiko</option>
+                                <option value="apu">APU PPT</option>
+                                <option value="admin">Admin Actions</option>
+                            </select>
+                            <select class="filter-select" id="actionFilter">
+                                <option value="all">Semua Aksi</option>
+                                <option value="document_access">Akses Dokumen</option>
+                                <option value="document_download">Download</option>
+                                <option value="page_view">Page View</option>
+                                <option value="document_upload">Upload</option>
+                                <option value="document_delete">Delete</option>
+                            </select>
+                            <select class="filter-select" id="timeFilter">
+                                <option value="today">Hari Ini</option>
+                                <option value="week">7 Hari Terakhir</option>
+                                <option value="month">30 Hari Terakhir</option>
+                                <option value="all">Semua Waktu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="activity-list" id="activityList">
+                        <!-- Activities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 3: UPLOAD DOCUMENTS
+            ============================================ -->
+            <div class="content-section" id="upload-documents">
+                <div class="page-header">
+                    <h2 class="page-title">Upload Dokumen</h2>
+                    <p class="page-subtitle">Upload dan kelola semua dokumen sistem</p>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <span class="material-icons">description</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="uploadTotalDocs">0</h3>
+                            <p>Total Dokumen</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <span class="material-icons">cloud_upload</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUploads">0</h3>
+                            <p>Upload Bulan Ini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <span class="material-icons">download</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="uploadTotalDownloads">0</h3>
+                            <p>Total Downloads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <span class="material-icons">storage</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStorage">0 MB</h3>
+                            <p>Storage Used</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPLOAD FORM -->
+                <div class="upload-section">
+                    <h3 class="section-title">
+                        <span class="material-icons">cloud_upload</span>
+                        Upload Dokumen Baru
+                    </h3>
+
+                    <form id="uploadForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Kategori Dokumen <span class="required">*</span>
+                                </label>
+                                <select class="form-select" id="docCategory" required>
+                                    <option value="">Pilih Kategori</option>
+                                    <optgroup label="Kepatuhan - Regulasi">
+                                        <option value="regulasi-internal">Regulasi Internal</option>
+                                        <option value="regulasi-eksternal">Regulasi Eksternal</option>
+                                        <option value="regulasi-summary">Summary Regulasi</option>
+                                    </optgroup>
+                                    <optgroup label="Kepatuhan - Materi">
+                                        <option value="materi-pelatihan">Materi Pelatihan</option>
+                                        <option value="materi-sosialisasi">Materi Sosialisasi</option>
+                                        <option value="materi-video">Video Tutorial</option>
+                                    </optgroup>
+                                    <optgroup label="Kepatuhan - Lainnya">
+                                        <option value="opini">Opini SKKMR</option>
+                                        <option value="tatakelola">Tata Kelola</option>
+                                    </optgroup>
+                                    <optgroup label="APU PPT">
+                                        <option value="apu-ukk">Unit Kerja Khusus</option>
+                                        <option value="apu-dttot">Daftar DTTOT</option>
+                                        <option value="apu-pppspm">Daftar PPPSPM</option>
+                                        <option value="apu-pep">Daftar PEP</option>
+                                        <option value="apu-laporan">Laporan APU PPT</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Sub Kategori
+                                </label>
+                                <select class="form-select" id="docSubCategory">
+                                    <option value="">Pilih Sub Kategori (Optional)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Judul Dokumen <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" id="docTitle"
+                                    placeholder="Contoh: POJK No. 12/2024 tentang..." required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Author <span class="required">*</span>
+                                </label>
+                                <input type="text" class="form-input" id="docAuthor" placeholder="Nama Author/Instansi"
+                                    required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">
+                                    Deskripsi <span class="required">*</span>
+                                </label>
+                                <textarea class="form-textarea" id="docDescription"
+                                    placeholder="Deskripsi singkat tentang dokumen..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Tanggal Dokumen <span class="required">*</span>
+                                </label>
+                                <input type="date" class="form-input" id="docDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Nomor Dokumen
+                                </label>
+                                <input type="text" class="form-input" id="docNumber" placeholder="Contoh: 12/POJK.03/2024">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">
+                                    File Dokumen <span class="required">*</span>
+                                </label>
+                                <div class="file-upload" id="fileUpload">
+                                    <div class="file-upload-icon">
+                                        <span class="material-icons">cloud_upload</span>
+                                    </div>
+                                    <div>
+                                        <strong>Klik untuk upload</strong> atau drag & drop file
+                                    </div>
+                                    <div style="font-size: 0.85rem; color: var(--gray); margin-top: 0.5rem;">
+                                        PDF, DOCX, PPTX, XLSX, MP4 (Max 50MB)
+                                    </div>
+                                    <input type="file" id="docFile" accept=".pdf,.docx,.pptx,.xlsx,.mp4" required>
+                                </div>
+                                <div class="file-preview" id="filePreview">
+                                    <span class="material-icons" style="font-size: 36px; color: var(--primary);">insert_drive_file</span>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600;" id="fileName">-</div>
+                                        <div style="font-size: 0.85rem; color: var(--gray);" id="fileSize">-</div>
+                                    </div>
+                                    <button type="button" class="file-preview-remove" id="removeFile">
+                                        <span class="material-icons">close</span>
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-secondary" id="resetBtn">
+                                <span class="material-icons">refresh</span>
+                                Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="uploadBtn">
+                                <span class="material-icons">cloud_upload</span>
+                                Upload Dokumen
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- DOCUMENT TABLE -->
+                <div class="table-container">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="material-icons">folder</span>
+                            Daftar Dokumen
+                        </h3>
+                        <div class="search-box">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Cari dokumen..." id="searchInput">
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Judul Dokumen</th>
+                                <th>Kategori</th>
+                                <th>Author</th>
+                                <th>Tanggal</th>
+                                <th>Downloads</th>
+                                <th>Size</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 4: USER MANAGEMENT
+            ============================================ -->
+            <div class="content-section" id="user-management">
+                <div class="page-header">
+                    <h2 class="page-title">User Management</h2>
+                    <p class="page-subtitle">Kelola akun pengguna sistem SIPUMA</p>
+                </div>
+
+                <!-- USER STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <span class="material-icons">people</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="userTotal">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <span class="material-icons">admin_panel_settings</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="adminCount">0</h3>
+                            <p>Administrators</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <span class="material-icons">person</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="regularUserCount">0</h3>
+                            <p>Regular Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <span class="material-icons">schedule</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeToday">0</h3>
+                            <p>Active Today</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- USER TABLE -->
+                <div class="user-table-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <span class="material-icons">group</span>
+                            Daftar Pengguna
+                        </h3>
+                        <div class="search-box">
+                            <span class="material-icons">search</span>
+                            <input type="text" placeholder="Cari user..." id="userSearchInput">
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Jabatan</th>
+                                <th>Role</th>
+                                <th>Total Aktivitas</th>
+                                <th>Last Login</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem; font-weight: 600;">Loading...</p>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification">
+        <span class="material-icons notification-icon">check_circle</span>
+        <div>
+            <strong id="notificationTitle">Success</strong>
+            <p id="notificationMessage" style="margin: 0; font-size: 0.9rem; color: var(--gray);"></p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SECTION SWITCHING
+        // ============================================
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+
+            // Load section-specific data
+            if (sectionId === 'activity-logs') {
+                loadActivities();
+            } else if (sectionId === 'upload-documents') {
+                loadAllDocuments();
+            } else if (sectionId === 'user-management') {
+                loadUsers();
+            }
+        }
+
+        // Setup sidebar navigation
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                switchSection(sectionId);
+            });
+        });
+
+        // Placeholder functions (akan diimplementasikan di handler JS)
+        function loadActivities() {
+            console.log('Loading activities...');
+        }
+
+        function loadAllDocuments() {
+            console.log('Loading documents...');
+        }
+
+        function loadUsers() {
+            console.log('Loading users...');
+        }
+    </script>
+
+    <!-- Import the main handler -->
+    <script type="module" src="admin-handler.js"></script>
+</body>
+
+</html>
